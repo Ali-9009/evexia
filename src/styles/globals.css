@@ -1,0 +1,155 @@
+@import "tailwindcss";
+
+/* EVEXIA — black cap, silver seal, white label */
+@theme inline {
+  --color-primary: #181818;
+  --color-primary-dark: #090909;
+  --color-primary-light: #303030;
+
+  --color-secondary: #bcbcbc;
+  --color-secondary-dark: #656565;
+  --color-secondary-light: #dedede;
+
+  --color-accent: #efefef;
+  --color-accent-light: #fafafa;
+
+  --color-background: #ffffff;
+  --color-surface: #f7f7f7;
+  --color-text: #181818;
+  --color-muted: #606060;
+  --color-silver: #bcbcbc;
+  --color-border: #e2e2e2;
+
+  --color-dark: #0b0b0b;
+  --color-dark-surface: #1c1c1c;
+  --color-dark-border: #373737;
+
+  /* Typography */
+
+  --font-heading: var(--font-montserrat), sans-serif;
+  --font-sans: var(--font-dm-sans), sans-serif;
+}
+@layer base {
+  @media (prefers-reduced-motion: no-preference) {
+    html {
+      scroll-behavior: smooth;
+    }
+
+    button,
+    a {
+      @apply transition-colors duration-300;
+    }
+  }
+
+  body {
+    @apply bg-background text-text font-sans antialiased;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    @apply font-heading font-medium text-primary uppercase;
+    line-height: 1.12;
+    letter-spacing: 0.035em;
+  }
+
+  button:not(:disabled) {
+    cursor: pointer;
+  }
+
+  ::selection {
+    @apply bg-primary text-white;
+  }
+}
+
+@layer components {
+  .section-heading {
+    @apply font-heading font-medium text-primary uppercase;
+    font-size: clamp(1.625rem, 3.6vw, 3.25rem);
+    line-height: 1.12;
+    letter-spacing: 0.02em;
+    text-wrap: balance;
+  }
+
+  /* Brushed Silver Effect */
+  .bg-brushed-silver {
+    background-color: #bcbcbc;
+    background-image: linear-gradient(
+      105deg,
+      #a9a9a9,
+      #e3e3e3 28%,
+      #fafafa 45%,
+      #bebebe 73%,
+      #eeeeee
+    );
+  }
+}
+
+/* ==========================================
+   EVEXIA SEARCH SCROLL LOCK
+========================================== */
+
+html:has(#header-search[open]),
+body:has(#header-search[open]) {
+  overflow: hidden;
+}
+
+#header-search {
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
+}
+
+/* ==========================================
+   EVEXIA — CUSTOM SCROLLBAR
+========================================== */
+
+/* Chrome, Edge & Safari */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--color-surface);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--color-secondary);
+  border: 2px solid var(--color-surface);
+  border-radius: 100px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-secondary-dark);
+}
+
+::-webkit-scrollbar-thumb:active {
+  background: var(--color-primary);
+}
+
+/* Remove Scrollbar Arrows */
+::-webkit-scrollbar-button {
+  display: none;
+  width: 0;
+  height: 0;
+}
+
+::-webkit-scrollbar-corner {
+  background: transparent;
+}
+
+/* Firefox */
+@supports not selector(::-webkit-scrollbar) {
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: var(--color-secondary) var(--color-surface);
+  }
+}
+
+/* Prevent Layout Shift When Opening Modals */
+html {
+  scrollbar-gutter: stable;
+}
