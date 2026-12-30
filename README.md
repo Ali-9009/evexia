@@ -1,4 +1,4 @@
-# Elightened
+# Evexia
 
 A modern, responsive web application built with Next.js and Tailwind CSS.
 
@@ -30,5 +30,5 @@ npm run start
 This project can be deployed on Vercel.
 
 - [Vercel](https://vercel.com/)
-- [Next.js Documentation](https://nextjs.org/docs)# elightened
+- [Next.js Documentation](https://nextjs.org/docs)# Evexia
 # evexia
