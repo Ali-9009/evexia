@@ -70,196 +70,330 @@ export default function CartDrawer() {
 
   return (
     <div
-      className={`fixed inset-0 z-[200] ${
+      className={`fixed inset-0 z-[200] transition-[visibility] duration-500 motion-reduce:transition-none ${
         isOpen ? "visible" : "pointer-events-none invisible"
       }`}
       aria-hidden={!isOpen}
       inert={!isOpen}
     >
-      {/* Background Overlay */}
+      {/* ==========================================
+        BACKGROUND OVERLAY
+    ========================================== */}
+
       <button
         type="button"
         tabIndex={-1}
         onClick={closeCart}
         aria-label="Close cart"
-        className={`absolute inset-0 cursor-default bg-dark/50 backdrop-blur-[4px] transition-opacity duration-500 ${
+        className={`absolute inset-0 cursor-default bg-black/40 backdrop-blur-[6px] transition-opacity duration-500 motion-reduce:transition-none ${
           isOpen ? "opacity-100" : "opacity-0"
         }`}
       />
 
-      {/* Cart Drawer */}
+      {/* ==========================================
+        CART DRAWER
+    ========================================== */}
+
       <aside
         ref={dialogRef}
         role="dialog"
         aria-modal="true"
         aria-labelledby="cart-drawer-title"
-        className={`absolute inset-y-0 right-0 flex w-full max-w-[600px] flex-col bg-white shadow-2xl transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none ${
+        className={`absolute inset-y-0 right-0 flex h-dvh w-full max-w-140 flex-col overflow-hidden bg-white shadow-[-20px_0_80px_rgba(0,0,0,0.12)] transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none sm:rounded-l-[30px] ${
           isOpen ? "translate-x-0" : "translate-x-full"
         }`}
       >
-        {/* =====================================
-            CART HEADER
-        ===================================== */}
+        {/* ==========================================
+          CART HEADER
+      ========================================== */}
 
-        <header className="flex shrink-0 items-center justify-between gap-3 border-b border-primary/15 bg-linear-to-r from-white to-primary/5 px-4 py-4 sm:px-6">
-          <div className="flex min-w-0 items-center gap-3">
-            {/* Cart Icon */}
-            <span className="flex size-11 shrink-0 items-center justify-center rounded-full border border-primary/15 bg-primary/10 text-primary-dark sm:size-12">
-              <ShoppingBag size={21} strokeWidth={1.7} />
-            </span>
+        <header className="relative flex shrink-0 items-center justify-between gap-3 border-b border-black/[0.075] bg-white px-4 py-5 sm:px-6 sm:py-6">
+          {/* Cart Identity */}
+
+          <div className="flex min-w-0 items-center gap-3.5 sm:gap-4">
+            {/* Shopping Bag */}
+
+            <div className="relative shrink-0">
+              <span className="flex size-11 items-center justify-center rounded-full bg-linear-to-br from-[#454545] via-primary to-primary-dark text-white shadow-[0_4px_12px_rgba(0,0,0,0.12)] sm:size-[52px]">
+                <ShoppingBag
+                  aria-hidden="true"
+                  strokeWidth={1.5}
+                  className="size-[21px] sm:size-6"
+                />
+              </span>
+
+              {/* Quantity Badge */}
+
+              {itemCount > 0 && (
+                <span className="absolute -top-1 -right-1 flex h-[21px] min-w-[21px] items-center justify-center rounded-full border-2 border-white bg-linear-to-br from-[#eeeeee] to-[#bcbcbc] px-1 font-heading text-[10px] leading-none font-bold text-primary">
+                  {itemCount > 99 ? "99+" : itemCount}
+                </span>
+              )}
+            </div>
+
+            {/* Header Content */}
 
             <div className="min-w-0">
               <h2
                 id="cart-drawer-title"
-                className="font-heading text-xl font-bold tracking-tight whitespace-nowrap text-dark sm:text-2xl"
+                className="font-heading text-[19px] leading-tight font-medium tracking-[-0.025em] whitespace-nowrap text-primary sm:text-[25px]"
               >
-                Research Cart
+                Your Cart
               </h2>
 
-              <p className="mt-0.5 text-xs text-muted">
-                {itemCount} {itemCount === 1 ? "item" : "items"}
+              <p
+                aria-live="polite"
+                className="mt-1 font-sans text-xs text-muted sm:text-[13px]"
+              >
+                {itemCount} {itemCount === 1 ? "item" : "items"} in your cart
               </p>
             </div>
           </div>
 
-          {/* Header Actions */}
-          <div className="flex shrink-0 items-center gap-2">
+          {/* ==========================================
+            HEADER ACTIONS
+        ========================================== */}
+
+          <div className="flex shrink-0 items-center gap-2 sm:gap-3">
+            {/* Clear Cart */}
+
             {items.length > 0 && (
               <button
                 type="button"
                 onClick={() => clearCart()}
                 aria-label="Clear all items from cart"
-                className="group inline-flex items-center justify-center gap-1.5 rounded-lg border border-red-200 bg-red-50 px-2.5 py-2 text-[11px] font-semibold whitespace-nowrap text-red-600 transition-colors duration-300 hover:border-red-300 hover:bg-red-100 sm:px-3 sm:text-xs"
+                title="Clear Cart"
+                className="group inline-flex h-10 shrink-0 items-center justify-center gap-2 rounded-full border border-black/[0.08] bg-white px-3 text-muted transition-all duration-300 hover:border-red-200 hover:bg-red-50 hover:text-red-600 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary sm:h-11 sm:px-4"
               >
-                <Trash2 size={14} strokeWidth={1.8} />
-                Clear Cart
+                <Trash2
+                  aria-hidden="true"
+                  strokeWidth={1.6}
+                  className="size-4 transition-transform duration-300 motion-safe:group-hover:-rotate-6"
+                />
+
+                <span className="hidden font-heading text-[11px] font-medium whitespace-nowrap sm:inline">
+                  Clear Cart
+                </span>
               </button>
             )}
+
+            {/* Close Cart */}
 
             <button
               ref={closeRef}
               type="button"
               onClick={closeCart}
               aria-label="Close cart drawer"
-              className="grid size-9 shrink-0 place-items-center rounded-full border border-primary/15 bg-white text-dark transition-all duration-300 hover:rotate-90 hover:bg-primary-dark hover:text-white sm:size-10"
+              className="group grid size-10 shrink-0 place-items-center rounded-full border border-black/[0.07] bg-[#f4f4f4] text-primary transition-all duration-300 hover:border-primary hover:bg-primary hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary sm:size-11"
             >
-              <X size={20} />
+              <X
+                aria-hidden="true"
+                strokeWidth={1.6}
+                className="size-5 transition-transform duration-500 ease-out motion-safe:group-hover:rotate-90"
+              />
             </button>
           </div>
         </header>
 
-        {/* =====================================
-            CART BODY
-        ===================================== */}
+        {/* ==========================================
+          CART BODY
+      ========================================== */}
 
         <div className="grid min-h-0 flex-1 grid-cols-1 lg:grid-cols-[200px_minmax(0,1fr)]">
-          {/* Product Suggestions */}
+          {/* ==========================================
+            PRODUCT SUGGESTIONS
+        ========================================== */}
+
           <aside
-            aria-label="Also available"
-            className="hidden min-h-0 overflow-y-auto border-r border-primary/10 bg-primary/2 p-3.5 lg:block"
+            aria-label="You may also like"
+            className="relative hidden min-h-0 overflow-y-auto overscroll-contain border-r border-black/[0.065] bg-linear-to-b from-[#f5f5f5] via-[#fafafa] to-[#f3f3f3] px-3.5 py-5 lg:block"
           >
-            <p className="font-heading mb-3 px-1 text-sm font-semibold text-dark">
-              You May Also Like
-            </p>
+            {/* Suggestions Header */}
+
+            <div className="mb-5 px-1">
+              <h3 className="font-heading text-[15px] leading-snug font-semibold tracking-[-0.025em] text-primary">
+                You May Also Like
+              </h3>
+            </div>
 
             <CartSuggestions />
           </aside>
 
-          {/* Cart Contents */}
-          <div className="flex min-h-0 min-w-0 flex-col">
-            <div className="min-h-0 flex-1 overflow-y-auto px-3.5 pt-4 pb-6 sm:px-5">
+          {/* ==========================================
+            MAIN CART CONTENT
+        ========================================== */}
+
+          <div className="relative flex min-h-0 min-w-0 flex-col bg-white">
+            {/* Scrollable Area */}
+
+            <div className="min-h-0 flex-1 overflow-y-auto overscroll-contain px-4 pt-5 pb-7 sm:px-5">
+              {/* Shipping Progress */}
+
               <FreeShippingProgress compact />
 
               {!items.length ? (
-                /* Empty Cart */
-                <div className="flex min-h-72 flex-col items-center justify-center px-3 text-center">
-                  <h3 className="font-heading mt-6 text-xl font-semibold text-dark">
-                    Your cart is empty.
+                /* ==========================================
+                  EMPTY CART
+              ========================================== */
+
+                <div className="flex min-h-[360px] flex-col items-center justify-center px-3 py-10 text-center">
+                  {/* Empty Bag Visual */}
+
+                  <div className="relative mb-6 flex size-[110px] items-center justify-center">
+                    {/* Outer Ring */}
+
+                    <span
+                      aria-hidden="true"
+                      className="absolute inset-0 rounded-full border border-black/[0.055]"
+                    />
+
+                    {/* Inner Ring */}
+
+                    <span
+                      aria-hidden="true"
+                      className="absolute inset-2 rounded-full border border-black/[0.065]"
+                    />
+
+                    {/* Silver Icon */}
+
+                    <span className="relative flex size-[76px] items-center justify-center rounded-full border border-black/[0.05] bg-linear-to-br from-white via-[#f6f6f6] to-[#e0e0e0] shadow-[0_6px_20px_rgba(0,0,0,0.06),inset_0_2px_3px_rgba(255,255,255,0.95)]">
+                      <ShoppingBag
+                        aria-hidden="true"
+                        strokeWidth={1.25}
+                        className="size-8 text-primary"
+                      />
+                    </span>
+                  </div>
+
+                  {/* Empty Cart Content */}
+
+                  <h3 className="font-heading text-[22px] leading-tight font-medium tracking-[-0.025em] text-primary sm:text-[25px]">
+                    Your cart is empty
                   </h3>
 
-                  <p className="mt-2 max-w-xs text-sm leading-relaxed text-muted">
-                    Explore our research collection and discover compounds for
-                    your laboratory.
+                  <p className="mt-3 max-w-[260px] font-sans text-sm leading-[1.7] text-muted">
+                    Explore our collection of research peptides and laboratory
+                    compounds.
                   </p>
 
-                  <button
-                    type="button"
+                  <Link
+                    href="/shop"
                     onClick={closeCart}
-                    className="btn-primary mt-6"
+                    className="btn-primary mt-7"
                   >
-                    Continue Shopping
-                  </button>
+                    Shop Collection
+                    <ArrowUpRight
+                      size={17}
+                      strokeWidth={1.6}
+                      aria-hidden="true"
+                    />
+                  </Link>
                 </div>
               ) : (
-                /* Cart Items */
-                <div className="mt-3">
-                  {items.map((item) => (
-                    <CartLineItem
-                      key={item.key}
-                      item={item}
-                      onNavigate={closeCart}
+                /* ==========================================
+                  CART ITEMS
+              ========================================== */
+
+                <div className="mt-6">
+                  {/* Items Heading */}
+
+                  <div className="mb-3 flex items-center justify-between gap-3">
+                    <h3 className="font-heading text-[11px] font-medium tracking-[0.12em] text-muted uppercase">
+                      Your Selection
+                    </h3>
+
+                    <span
+                      aria-hidden="true"
+                      className="h-px flex-1 bg-linear-to-r from-black/10 to-transparent"
                     />
-                  ))}
+                  </div>
+
+                  {/* Products */}
+
+                  <div className="space-y-3">
+                    {items.map((item) => (
+                      <CartLineItem
+                        key={item.key}
+                        item={item}
+                        onNavigate={closeCart}
+                      />
+                    ))}
+                  </div>
                 </div>
               )}
             </div>
 
-            {/* =====================================
-                CART FOOTER
-            ===================================== */}
+            {/* ==========================================
+              CART FOOTER
+          ========================================== */}
 
-            <footer className="shrink-0 border-t border-primary/15 bg-linear-to-b from-white to-primary/5 px-3.5 pt-4 pb-[calc(16px+env(safe-area-inset-bottom))] shadow-[0_-8px_25px_rgba(0,0,0,0.03)] sm:px-5">
-              {/* Subtotal */}
-              <div className="flex items-center justify-between gap-3">
-                <div>
-                  <p className="text-sm font-semibold text-dark">Subtotal</p>
+            {items.length > 0 && (
+              <footer className="relative z-10 shrink-0 rounded-t-[26px] border-t border-black/[0.075] bg-white px-4 pt-5 pb-[calc(18px+env(safe-area-inset-bottom))] shadow-[0_-10px_35px_rgba(0,0,0,0.045)] sm:px-5 sm:pt-6">
+                {/* Subtotal */}
 
-                  <p className="mt-1 text-[11px] text-muted">
-                    Before shipping & tax
-                  </p>
+                <div className="flex items-center justify-between gap-3">
+                  <div>
+                    <p className="font-heading text-[17px] font-semibold tracking-[-0.025em] text-primary sm:text-lg">
+                      Subtotal
+                    </p>
+
+                    <p className="mt-1 font-sans text-xs text-muted">
+                      Before shipping and taxes
+                    </p>
+                  </div>
+
+                  {/* Price */}
+
+                  <span
+                    aria-live="polite"
+                    className="font-heading text-[25px] leading-none font-semibold tracking-[-0.045em] text-primary tabular-nums sm:text-[29px]"
+                  >
+                    {formatCartMoney(subtotal)}
+                  </span>
                 </div>
 
-                <span className="font-heading text-xl font-bold tracking-tight text-primary-dark sm:text-2xl">
-                  {formatCartMoney(subtotal)}
-                </span>
-              </div>
+                {/* Cart Actions */}
 
-              {/* Cart Actions */}
-              <div className="mt-4 grid grid-cols-2 gap-2.5 sm:gap-3">
-                <Link
-                  href="/cart"
-                  onClick={closeCart}
-                  className="group flex h-11 items-center justify-center gap-2 border rounded-lg border-primary/20 bg-white px-3 text-xs font-bold text-primary transition-all duration-300 hover:border-secondary hover:bg-accent-light hover:shadow-[0_4px_14px_rgba(221,165,32,0.10)] sm:h-12 sm:text-sm"
-                >
-                  View Cart
-                  <ArrowUpRight
-                    size={15}
-                    className="transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
-                  />
-                </Link>
+                <div className="mt-5 grid grid-cols-[0.85fr_1.15fr] gap-2.5 sm:gap-3">
+                  {/* View Cart */}
 
-                {items.length > 0 ? (
                   <Link
                     href="/cart"
                     onClick={closeCart}
-                    className="btn-primary h-11! min-w-0 gap-2  px-3! text-xs sm:h-12! sm:px-4! sm:text-sm"
+                    className="group inline-flex h-12 min-w-0 items-center justify-center gap-2 rounded-full border border-black/20 bg-white px-3 font-heading text-[11px] font-semibold tracking-[0.025em] whitespace-nowrap text-primary uppercase transition-all duration-300 hover:border-primary hover:bg-[#f3f3f3] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary sm:h-[52px] sm:text-xs"
                   >
-                    <ShoppingBag size={16} strokeWidth={1.8} />
-                    Checkout
-                    <ArrowUpRight size={15} />
+                    View Cart
+                    <ArrowUpRight
+                      aria-hidden="true"
+                      strokeWidth={1.6}
+                      className="size-4 transition-transform duration-300 motion-safe:group-hover:translate-x-0.5 motion-safe:group-hover:-translate-y-0.5"
+                    />
                   </Link>
-                ) : (
-                  <button
-                    type="button"
-                    disabled
-                    className="btn-primary h-11! min-w-0 gap-2  px-3! text-xs opacity-40 sm:h-12! sm:px-4! sm:text-sm"
+
+                  {/* Checkout */}
+
+                  <Link
+                    href="/cart"
+                    onClick={closeCart}
+                    className="btn-primary h-12! min-w-0 w-full gap-2! px-3! text-[11px]! sm:h-[52px]! sm:px-4! sm:text-xs!"
                   >
-                    <ShoppingBag size={16} />
+                    <ShoppingBag
+                      size={17}
+                      strokeWidth={1.6}
+                      aria-hidden="true"
+                    />
                     Checkout
-                  </button>
-                )}
-              </div>
-            </footer>
+                    <ArrowUpRight
+                      size={16}
+                      strokeWidth={1.6}
+                      aria-hidden="true"
+                    />
+                  </Link>
+                </div>
+
+              
+              </footer>
+            )}
           </div>
         </div>
       </aside>

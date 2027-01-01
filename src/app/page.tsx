@@ -19,6 +19,7 @@ import {
   FileCheck2,
 } from "lucide-react";
 import SameDayDispatch from "@/components/SameDayDispatch";
+import ShippingStory from "@/components/ShippingStory";
 
 const researchHighlights = [
   {
@@ -272,6 +273,8 @@ export default function HomePage() {
       <SameDayDispatch />
 
       <USShippingCoverage />
+
+      <ShippingStory showCutoff />
 
       <LaboratoryTransparency />
 

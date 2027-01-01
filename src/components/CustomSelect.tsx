@@ -70,75 +70,218 @@ export default function CustomSelect({
     triggerRef.current?.focus();
   };
 
-  return (
-    <div
-      ref={wrapperRef}
-      className={`relative min-w-0 ${open ? "z-50" : ""} ${className}`}
+return (
+  <div
+    ref={wrapperRef}
+    className={`relative min-w-0 ${open ? "z-50" : ""} ${className}`}
+  >
+    {/* ==========================================
+        SELECT TRIGGER
+    ========================================== */}
+
+    <button
+      ref={triggerRef}
+      id={selectId}
+      type="button"
+      disabled={disabled}
+      aria-haspopup="listbox"
+      aria-expanded={open}
+      aria-controls={open ? `${selectId}-options` : undefined}
+      onClick={() => setOpen((previous) => !previous)}
+      className={`group/select relative flex w-full cursor-pointer items-center justify-between border bg-white text-left font-heading font-medium tracking-[-0.015em] text-primary outline-none transition-all duration-300 focus-visible:ring-2 focus-visible:ring-primary/20 disabled:cursor-not-allowed disabled:opacity-50 ${
+        compact
+          ? "min-h-9 gap-2 rounded-[11px] py-1 pr-1.5 pl-3 text-xs"
+          : "h-12 gap-3 rounded-[15px] pr-2 pl-4 text-[13px] sm:text-sm"
+      } ${
+        open
+          ? "border-primary/50 shadow-[0_0_0_3px_rgba(0,0,0,0.04)]"
+          : "border-black/12 shadow-[0_2px_5px_rgba(0,0,0,0.025)] hover:border-black/30"
+      } ${triggerClassName}`}
     >
-      {/* Select Trigger */}
-      <button
-        ref={triggerRef}
-        id={selectId}
-        type="button"
-        disabled={disabled}
-        aria-haspopup="listbox"
-        aria-expanded={open}
-        aria-controls={`${selectId}-options`}
-        onClick={() => setOpen((previous) => !previous)}
-        className={`flex w-full items-center justify-between border bg-white text-left font-sans font-semibold text-primary-dark outline-none transition-all duration-300 focus-visible:ring-2 focus-visible:ring-secondary/40 disabled:cursor-not-allowed disabled:opacity-50 ${
-          compact
-            ? "min-h-8 gap-2 rounded-lg px-3 py-1.5 text-xs"
-            : "h-11 gap-3 rounded-xl px-3 text-sm sm:px-4"
+      {/* Selected Value */}
+      <span
+        className={`min-w-0 flex-1 truncate ${
+          selected ? "text-primary" : "text-muted"
+        }`}
+      >
+        {selected?.label || placeholder}
+      </span>
+
+      {/* Chevron Surface */}
+      <span
+        className={`relative grid shrink-0 place-items-center rounded-full border transition-all duration-300 ${
+          compact ? "size-6" : "size-8"
         } ${
           open
-            ? "border-secondary ring-1 ring-secondary/30"
-            : "border-primary/30 hover:border-secondary"
-        } ${triggerClassName}`}
+            ? "border-primary bg-linear-to-br from-[#444444] via-primary to-black text-white shadow-sm"
+            : "border-black/[0.055] bg-linear-to-br from-white via-[#f7f7f7] to-[#eaeaea] text-primary group-hover/select:border-black/15"
+        }`}
       >
-        <span className="truncate">{selected?.label || placeholder}</span>
-
         <ChevronDown
           size={compact ? 14 : 17}
-          strokeWidth={1.8}
+          strokeWidth={1.7}
           aria-hidden="true"
-          className={`shrink-0 transition-transform duration-300 ${
-            open ? "rotate-180 text-secondary-dark" : "text-primary"
+          className={`transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none ${
+            open ? "rotate-180" : "rotate-0"
           }`}
         />
-      </button>
+      </span>
+    </button>
 
-      {/* Dropdown */}
-      {open && (
-        <div
-          id={`${selectId}-options`}
-          role="listbox"
-          aria-label={placeholder}
-          className={`absolute right-0 z-50 max-h-56 overflow-y-auto overscroll-contain rounded-xl border border-secondary/40 bg-white p-1.5 shadow-[0_10px_30px_rgba(2,28,48,0.16)] ${
-            openUp ? "bottom-full mb-2" : "top-full mt-2"
-          } ${compact ? "w-44" : "left-0"} ${dropdownClassName}`}
-        >
-          {options.map((option) => {
-            const active = option.value === value;
+    {/* ==========================================
+        FLOATING DROPDOWN
+    ========================================== */}
 
-            return (
-              <button
-                key={option.value}
-                type="button"
-                role="option"
-                aria-selected={active}
-                onClick={() => handleSelect(option)}
-                className={`flex w-full items-center justify-between gap-3 rounded-lg px-3 py-2.5 text-left font-sans text-[13px] font-semibold transition-colors duration-200 focus-visible:ring-2 focus-visible:ring-secondary/50 focus-visible:outline-none focus-visible:ring-inset ${
-                  active
-                    ? "bg-linear-to-r from-primary-dark via-primary to-primary-light text-white"
-                    : "text-primary-dark hover:bg-secondary/10"
+    {open && (
+      <div
+        id={`${selectId}-options`}
+        role="listbox"
+        aria-label={placeholder}
+        className={`evexia-dropdown absolute right-0 z-50 max-h-60 overflow-x-hidden overflow-y-auto overscroll-contain rounded-[18px] border border-black/[0.09] bg-white p-1.5 shadow-[0_12px_40px_rgba(0,0,0,0.10),0_3px_8px_rgba(0,0,0,0.035)] ${
+          openUp
+            ? "dropdown-up bottom-full mb-2 origin-bottom"
+            : "dropdown-down top-full mt-2 origin-top"
+        } ${compact ? "w-48 max-w-[90vw]" : "left-0"} ${dropdownClassName}`}
+      >
+        {/* Dropdown Options */}
+        {options.map((option, index) => {
+          const active = option.value === value;
+
+          return (
+            <button
+              key={option.value}
+              type="button"
+              role="option"
+              aria-selected={active}
+              onClick={() => handleSelect(option)}
+              style={{
+                animationDelay: `${Math.min(index, 6) * 35}ms`,
+              }}
+              className={`evexia-option group/option relative flex w-full cursor-pointer items-center justify-between gap-3 rounded-[12px] text-left font-heading font-medium tracking-[-0.015em] transition-colors duration-300 focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-primary/40 ${
+                compact
+                  ? "min-h-9 px-3 py-2 text-xs"
+                  : "min-h-11 px-3.5 py-3 text-[13px] sm:text-sm"
+              } ${
+                active
+                  ? "bg-linear-to-br from-[#393939] via-[#222222] to-[#151515] text-white shadow-[0_3px_8px_rgba(0,0,0,0.10)]"
+                  : "bg-white text-primary hover:bg-[#f3f3f3]"
+              }`}
+            >
+              {/* Option Label */}
+              <span
+                className={`min-w-0 flex-1 transition-transform duration-300 ${
+                  !active ? "motion-safe:group-hover/option:translate-x-1" : ""
                 }`}
               >
-                <span>{option.label}</span>
-              </button>
-            );
-          })}
-        </div>
-      )}
-    </div>
-  );
+                {option.label}
+              </span>
+
+              {/* Selection Indicator */}
+              {active ? (
+                <span
+                  aria-hidden="true"
+                  className="grid size-5 shrink-0 place-items-center rounded-full bg-linear-to-br from-white via-[#eeeeee] to-[#c9c9c9] text-primary shadow-[inset_0_1px_1px_rgba(255,255,255,0.9)]"
+                >
+                  <Check size={13} strokeWidth={2.2} />
+                </span>
+              ) : (
+                <span
+                  aria-hidden="true"
+                  className="mr-1.5 size-1.5 shrink-0 scale-0 rounded-full bg-primary/40 opacity-0 transition-all duration-300 group-hover/option:scale-100 group-hover/option:opacity-100 motion-reduce:transition-none"
+                />
+              )}
+            </button>
+          );
+        })}
+      </div>
+    )}
+
+    {/* ==========================================
+        ANIMATIONS & SCROLLBAR
+    ========================================== */}
+
+    <style jsx>{`
+      .evexia-dropdown {
+        scrollbar-width: thin;
+        scrollbar-color: #cccccc transparent;
+      }
+
+      .evexia-dropdown::-webkit-scrollbar {
+        width: 5px;
+      }
+
+      .evexia-dropdown::-webkit-scrollbar-track {
+        background: transparent;
+      }
+
+      .evexia-dropdown::-webkit-scrollbar-thumb {
+        background: #cccccc;
+        border-radius: 100px;
+      }
+
+      .evexia-dropdown::-webkit-scrollbar-thumb:hover {
+        background: #999999;
+      }
+
+      .dropdown-down {
+        animation: dropdownDown 350ms cubic-bezier(0.22, 1, 0.36, 1) both;
+      }
+
+      .dropdown-up {
+        animation: dropdownUp 350ms cubic-bezier(0.22, 1, 0.36, 1) both;
+      }
+
+      .evexia-option {
+        animation: optionReveal 300ms cubic-bezier(0.22, 1, 0.36, 1) both;
+      }
+
+      .evexia-option + .evexia-option {
+        margin-top: 3px;
+      }
+
+      @keyframes dropdownDown {
+        from {
+          opacity: 0;
+          transform: translateY(-8px) scale(0.975);
+        }
+
+        to {
+          opacity: 1;
+          transform: translateY(0) scale(1);
+        }
+      }
+
+      @keyframes dropdownUp {
+        from {
+          opacity: 0;
+          transform: translateY(8px) scale(0.975);
+        }
+
+        to {
+          opacity: 1;
+          transform: translateY(0) scale(1);
+        }
+      }
+
+      @keyframes optionReveal {
+        from {
+          opacity: 0;
+          transform: translateY(5px);
+        }
+
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        .evexia-dropdown,
+        .evexia-option {
+          animation: none;
+        }
+      }
+    `}</style>
+  </div>
+);
 }

@@ -1,4 +1,4 @@
-// Import the relevant array as "sections" in each existing LegalPage route.
+// Import the appropriate array as "sections" in each LegalPage route.
 type PolicySection = {
   title: string;
   paragraphs?: string[];
@@ -7,181 +7,181 @@ type PolicySection = {
 
 export const privacySections: PolicySection[] = [
   {
-    title: "Information You Share With Elightened",
+    title: "Information EVEXIA collects",
     paragraphs: [
-      "This policy explains how Elightened Amino Research handles personal information when you browse our research peptides, order vials, look up a Certificate of Analysis (COA), or contact us.",
-      "The information we collect depends on what you do on the site. It may include the following details.",
+      "This policy covers how EVEXIA handles personal information when you browse the catalog, place an order, look up a Certificate of Analysis (COA), or contact our team.",
+      "The details you share depend on which services you use.",
     ],
     items: [
-      "Account and contact details, including your name, email address, and billing and shipping addresses.",
-      "Order details, including the peptide name, amount per vial, number of vials, payment status, and shipment tracking information.",
-      "Support correspondence, including any batch numbers, vial label photos, packaging photos, or laboratory report requests you send us.",
+      "When you create an account or check out, you may provide your name, email address, billing address, and shipping address.",
+      "Your order record may include the compound, amount per vial, quantity, payment status, and shipment tracking details.",
+      "When you contact support, we may receive messages, batch numbers, photos of labels or packaging, and requests for laboratory reports.",
     ],
   },
   {
-    title: "How We Use Order and Batch Information",
+    title: "How we use your information",
     paragraphs: [
-      "We use your information to manage your account, process payments, pack and ship orders, send order updates, and resolve delivery issues. We also use relevant records to detect fraud and protect the site.",
-      "If you ask about a COA, we may use the product name and batch number from the vial to identify the relevant report. When sending a label photo, please keep the batch number visible and cover unrelated personal information.",
+      "We use your details to manage your account, process payments, prepare shipments, and send order updates. These records also help us investigate delivery problems, detect fraud, and protect the website.",
+      "For a batch report request, we may use the product name and batch number to locate the relevant COA. If you send a photo of a vial label, keep the batch number visible and cover any unrelated personal details.",
     ],
   },
   {
-    title: "Browser Storage, Cookies and Email",
+    title: "Browser settings and email preferences",
     paragraphs: [
-      "Our site uses local storage in your browser to remember whether you accepted the researcher confirmation. Clearing site data or using a different browser may cause that prompt to appear again.",
-      "We may collect your IP address, browser and device details, referring pages, and browsing activity. Cookies and analytics tools may help us remember preferences, keep site features working, and understand how visitors use the catalog. You can manage cookies and site storage in your browser settings. Blocking them may affect some features.",
-      "If you request our newsletter, we use the email address you provide for research updates and offers. You can contact us to stop promotional emails. We may still send messages about your orders or support requests.",
+      "EVEXIA saves your researcher confirmation in your browser’s local storage. If you clear site data or switch browsers, you may see the confirmation again.",
+      "We may collect your IP address, browser and device details, referring pages, and activity on the site. Cookies and analytics tools help us remember preferences, operate site features, and understand how visitors use the catalog. You can manage cookies and storage in your browser settings. Some features may stop working if you block them.",
+      "If you subscribe to our newsletter, we use your email address to send research updates and offers. Contact us to stop promotional emails. You may still receive messages about orders and support requests.",
     ],
   },
   {
-    title: "Sharing and Protecting Your Information",
+    title: "Who receives your information",
     paragraphs: [
-      "Elightened does not sell personal information. We share relevant details with service providers that help us process payments, fulfill orders, deliver packages, host the website, and maintain its systems. For example, a carrier needs your shipping details to deliver your order.",
-      "We may disclose information when required by law. We use administrative and technical safeguards to protect personal information, although no online service can guarantee complete security.",
+      "EVEXIA does not sell personal information. We share relevant details with providers that process payments, fulfill orders, deliver packages, host the site, or maintain our systems. For example, we provide your shipping address to the carrier responsible for delivery.",
+      "We may also disclose information when the law requires it. We use administrative and technical safeguards to protect personal information, though no online service can guarantee complete security.",
     ],
   },
   {
-    title: "Retention and Privacy Requests",
+    title: "Retention and your privacy choices",
     paragraphs: [
-      "We keep personal information for as long as reasonably necessary to complete orders, respond to questions about batches or shipments, maintain business records, meet legal obligations, and resolve disputes.",
-      "Depending on where you live, you may have the right to access, correct, or delete certain information, or to limit how we use it. To make a request, use our Contact page and identify the account or order involved. Please do not send passwords or full payment card numbers.",
-      "We publish changes to this policy here and update the date shown on this page.",
+      "We retain personal information for as long as reasonably necessary to fulfill orders, answer batch and shipping questions, maintain business records, meet legal obligations, and resolve disputes.",
+      "Depending on where you live, you may have the right to access, correct, or delete certain information or restrict how we use it. To submit a request, use the Contact page and identify the relevant account or order. Never include your password or full payment card number.",
+      "When we revise this policy, we publish the changes here and update the date on this page.",
     ],
   },
 ];
 
 export const returnsSections: PolicySection[] = [
   {
-    title: "Final Sale of Research Peptide Vials",
+    title: "Why research peptide sales are final",
     paragraphs: [
-      "Once a vial leaves our custody, we cannot verify how it was handled or stored. For that reason, Elightened Amino Research does not accept returns of research peptides, including unopened vials. Sales are final, and refunds are generally unavailable except where required by law.",
-      "Before checkout, confirm the peptide name, amount per vial, and number of vials. If the shipment arrives damaged, incomplete, or different from your order, follow the steps below. This policy does not limit your legal rights.",
+      "EVEXIA cannot verify how a vial was handled or stored after it left our custody. We therefore do not accept returns of research peptides, even if the vials are unopened. Sales are final, and refunds are generally unavailable except where required by law.",
+      "Before ordering, check the compound, amount per vial, and vial count. If your shipment arrives damaged, incomplete, or different from your order, follow the instructions below. Your legal rights remain unaffected.",
     ],
   },
   {
-    title: "Broken Vials or Damaged Seals",
+    title: "Damaged vials or seals",
     paragraphs: [
-      "If a vial arrives cracked, broken, leaking, or with a visibly damaged seal, do not use it. Contact us through the Contact page within 48 hours of delivery. Include the following information where it is safe to do so.",
+      "Do not use a vial that arrives cracked, broken, leaking, or with a visibly damaged seal. Report the damage through our Contact page within 48 hours of delivery. Share the following details where safe to do so.",
     ],
     items: [
-      "Your order number and delivery date.",
-      "The affected peptide, amount per vial, and number of damaged vials.",
-      "Clear photos of the damage and packaging, including the batch number if readable. Do not handle broken glass to take a photo.",
+      "Your order number and the date the package arrived.",
+      "The product name, labeled amount per vial, and number of affected vials.",
+      "Clear photos of the packaging and damage, including the batch number if readable. Do not handle broken glass to take a photo.",
     ],
   },
   {
-    title: "Wrong Peptide, Vial Amount or Quantity",
+    title: "Missing or incorrect items",
     paragraphs: [
-      "Compare the labels on the vials with your order confirmation. If a product is missing, the peptide name differs, or the amount per vial is incorrect, contact us within 48 hours of delivery.",
-      "Tell us what you ordered and what arrived. Include your order number and, if available, a photo of the label or packing slip. Set aside any incorrectly labeled or unexpected vial while we review the discrepancy.",
+      "Compare the vial labels and quantities with your order confirmation. If an item is missing or the compound, amount per vial, or quantity differs, contact EVEXIA within 48 hours of delivery.",
+      "Include your order number and explain what you expected and what arrived. A photo of the label or packing slip can help us check the shipment. Set aside any unexpected or incorrectly labeled vial while we review the issue.",
     ],
   },
   {
-    title: "Lost or Undelivered Packages",
+    title: "Packages you cannot locate",
     paragraphs: [
-      "If your shipment appears lost, send us the order number and tracking number. We will check the shipment with the carrier and arrange a replacement once the carrier confirms the loss.",
-      "If tracking shows delivery but you cannot locate the package, contact us for help. A delivered scan does not automatically qualify an order for replacement.",
+      "If a package appears lost, send us your order number and tracking number. We will check with the carrier and arrange a replacement once the carrier confirms the loss.",
+      "If tracking says delivered but you cannot find your package, contact us for help. A delivery scan alone does not automatically qualify the order for replacement.",
     ],
   },
   {
-    title: "How We Resolve Verified Issues",
+    title: "Replacements and batch report questions",
     paragraphs: [
-      "We review the order record, the details you provide, and any relevant carrier information. Once we verify transit damage or a packing error, we will send the replacement, correct product, or missing vials at no additional cost.",
-      "If your concern is a batch number that does not match a COA, send us the vial label and the report reference so we can check the documentation.",
+      "We compare the details you send with our order records and any relevant carrier information. Once we confirm transit damage or a packing error, we send replacement vials, the correct product, or any missing items at no additional cost.",
+      "If the batch number on a vial differs from the number on its Certificate of Analysis, send us a photo of the label and the report reference so we can check the documentation.",
     ],
   },
 ];
 
 export const shippingSections: PolicySection[] = [
   {
-    title: "Shipping Research Peptides Within the US",
+    title: "Where we ship",
     paragraphs: [
-      "Elightened Amino Research ships research peptide vials to domestic addresses within the United States. Before submitting your order, check the recipient name, street address, ZIP code, and any suite, building, or laboratory receiving details.",
+      "EVEXIA ships research peptides to domestic addresses within the United States. Check the recipient’s name, street address, and ZIP code before placing your order. Include any suite, building, or laboratory receiving details the carrier will need.",
     ],
   },
   {
-    title: "Processing and Dispatch",
+    title: "When your order ships",
     paragraphs: [
-      "We generally prepare and dispatch orders within 1–2 business days after payment confirmation. We typically begin processing weekend and public holiday orders on the next business day.",
-      "Processing time covers preparation before the carrier receives your package. Carrier transit time is separate. Product availability and order volume may affect dispatch. If we cannot ship within the promised time, we will offer the delay or cancellation and refund options required by applicable law.",
+      "We generally prepare and dispatch orders within 1–2 business days after payment confirmation. For orders placed on weekends or public holidays, processing typically begins on the next business day.",
+      "Processing ends when the carrier receives your package. Delivery time is additional and depends on the carrier. Product availability and order volume can affect dispatch. If we cannot meet a promised shipping date, we will offer the options required by applicable law for accepting a delay or canceling for a refund.",
     ],
   },
   {
-    title: "Standard Shipping Rates",
+    title: "Standard shipping costs",
     paragraphs: [
-      "Standard shipping is charged per order, regardless of the number of vials. Review the shipping charge shown at checkout before you place your order.",
+      "We charge standard shipping once per order, regardless of how many vials you purchase. Review the shipping amount at checkout before submitting your order.",
     ],
     items: [
-      "Orders of $200 or less qualify for a flat standard shipping rate of $9.95.",
+      "Orders of $200 or less ship for a flat rate of $9.95.",
       "Orders over $200 qualify for free standard shipping within the United States.",
     ],
   },
   {
-    title: "Tracking Your Shipment",
+    title: "Tracking and delivery estimates",
     paragraphs: [
-      "Once your order ships, use the tracking details provided, when available, to follow the package. You can also check the Track Order page using your order number and billing email.",
-      "Delivery dates are estimates. Carrier schedules, destination, weather, and holidays can affect when the package arrives.",
+      "After dispatch, use the carrier tracking details provided with your shipment, when available. If you need help finding an update, contact EVEXIA with your order number.",
+      "Delivery dates are estimates. The destination, carrier schedule, weather, and holidays can affect when your package arrives.",
     ],
   },
   {
-    title: "Checking Your Delivery",
+    title: "When your package arrives",
     paragraphs: [
-      "When your package arrives, compare the peptide names, labeled amounts, and vial count with your order confirmation. Check the outer packaging and visible seals for damage.",
-      "Report damaged, incorrect, or missing items through our Contact page within 48 hours of delivery. For a delayed or lost package, include the order number and tracking details. See our Returns and Refunds Policy for replacement conditions.",
+      "Check the outer packaging and visible seals for damage. Compare the product names, amounts per vial, and number of vials with your order confirmation.",
+      "Report damaged, incorrect, or missing items through our Contact page within 48 hours of delivery. For a delayed or lost shipment, include your order number and tracking details. Our Returns and Refunds Policy explains when we provide replacements.",
     ],
   },
 ];
 
 export const termsSections: PolicySection[] = [
   {
-    title: "Eligibility and Research Use Only",
+    title: "Who may use EVEXIA",
     paragraphs: [
-      "These terms govern your use of the Elightened Amino Research website and purchases made through it. By accessing the site or placing an order, you agree to these terms and confirm that you are at least 21 years old and a qualified researcher purchasing exclusively for legitimate laboratory or in-vitro research.",
-      "Our peptides are for research use only. Human or animal consumption, personal use, administration to humans or animals, clinical or diagnostic use, and medical, therapeutic, or veterinary applications are prohibited.",
-      "You are responsible for complying with applicable laws and your laboratory’s requirements for receiving, handling, storing, and disposing of research materials.",
+      "These terms apply to the EVEXIA website and purchases made through it. By accessing the site or placing an order, you agree to these terms and confirm that you are at least 21 years old and a qualified researcher purchasing exclusively for legitimate laboratory or in vitro research.",
+      "EVEXIA peptides are for research use only. We prohibit personal use, consumption by humans or animals, administration to humans or animals, and all clinical, diagnostic, medical, therapeutic, or veterinary applications.",
+      "You are responsible for following applicable laws and your laboratory’s requirements for receiving, handling, storing, and disposing of research materials.",
     ],
   },
   {
-    title: "Vial Labels and Certificates of Analysis",
+    title: "Reading vial labels and batch reports",
     paragraphs: [
-      "Each product listing identifies the research compound and available vial options. The amount shown in milligrams describes the labeled quantity of material in a vial. It is not a dosing instruction.",
-      "When reviewing a Certificate of Analysis (COA), match the product name and batch number on the report to the vial label. A report applies to the batch it identifies. If the details differ or you cannot locate the correct report, contact us before relying on the document.",
-      "Product descriptions, photographs, and analytical reports are provided for research reference. They do not constitute medical advice or establish suitability for human or animal use.",
+      "Product listings identify the compound and available vial options. The milligram value describes the labeled amount of material in each vial. It does not indicate a dose.",
+      "A Certificate of Analysis (COA) applies only to the batch named in the report. Compare the product name and batch number with your vial label. If either detail differs or you cannot find the matching report, contact us before relying on it.",
+      "Descriptions, photographs, and analytical reports serve as research references. They provide no medical advice and do not establish suitability for human or animal use.",
     ],
   },
   {
-    title: "Orders, Pricing and Payment",
+    title: "Prices, payment, and order acceptance",
     paragraphs: [
-      "Check your selected compound, amount per vial, quantity, and delivery details before submitting an order. Prices are in US dollars unless otherwise stated. Checkout displays applicable discounts, taxes, and shipping charges.",
-      "An order confirmation acknowledges receipt of your order. Fulfillment depends on availability and acceptance. Subject to applicable law, we may decline or cancel orders for inventory shortages, pricing errors, suspected unauthorized activity, or violations of these terms. Prices and promotions may change for future orders.",
+      "Before submitting an order, review the compound, amount per vial, quantity, and delivery details. Prices are in US dollars unless stated otherwise. Checkout shows applicable discounts, taxes, and shipping charges.",
+      "An order confirmation means we received your order. Fulfillment depends on availability and acceptance. Subject to applicable law, EVEXIA may decline or cancel an order because of stock shortages, pricing errors, suspected unauthorized activity, or a violation of these terms. Prices and promotions may change for future orders.",
     ],
   },
   {
-    title: "Shipping, Returns and Replacements",
+    title: "Delivery and order issues",
     paragraphs: [
-      "Our Shipping Policy explains processing times, domestic shipping charges, and tracking. You are responsible for supplying accurate billing and delivery information.",
-      "Research peptide sales are generally final. Report damaged, incorrect, or missing vials within 48 hours of delivery so we can review the issue. Our Returns and Refunds Policy explains the replacement process. Any rights or remedies required by applicable law remain available.",
+      "You are responsible for providing accurate billing and shipping details. Our Shipping Policy covers processing times, domestic rates, and tracking.",
+      "Research peptide sales are generally final. Report damaged, incorrect, or missing vials within 48 hours of delivery so we can investigate. Our Returns and Refunds Policy describes the replacement process. You retain all rights and remedies required by applicable law.",
     ],
   },
   {
-    title: "Accounts, Privacy and Website Content",
+    title: "Your account and our website content",
     paragraphs: [
-      "Keep your account credentials confidential and notify us promptly if you suspect unauthorized access. Our Privacy Policy explains how we handle information associated with your account, purchases, and requests for batch documentation.",
-      "Elightened or its licensors own the protected branding, product images, graphics, and written materials on this website. You may not copy, modify, distribute, or commercially exploit protected content without permission unless the law allows it.",
+      "Keep your login details confidential. If you suspect someone has accessed your account without permission, notify us promptly. Our Privacy Policy explains how we handle account information, purchase records, and requests for batch documentation.",
+      "EVEXIA or its licensors own the protected branding, product images, graphics, and written content on this site. Unless the law permits it, you need permission to copy, modify, distribute, or commercially exploit these materials.",
     ],
   },
   {
-    title: "Research Outcomes and Responsibility",
+    title: "Research results and responsibility",
     paragraphs: [
-      "Research results depend on the methods, conditions, and materials used. Elightened does not guarantee a particular experimental outcome.",
-      "To the extent permitted by law, Elightened is not liable for losses arising from improper storage, mishandling, misuse, or unauthorized applications of research peptides. These terms do not exclude or limit liability where the law prohibits doing so.",
+      "Experimental results depend on the methods, conditions, and materials used. EVEXIA does not guarantee any particular research outcome.",
+      "To the extent permitted by law, EVEXIA is not liable for losses caused by improper storage, mishandling, misuse, or unauthorized applications of research peptides. Nothing in these terms excludes or limits liability where the law prohibits it.",
     ],
   },
   {
-    title: "Changes and Questions",
+    title: "Updates and contact information",
     paragraphs: [
-      "We may revise these terms as our products, services, or legal obligations change. We will publish revisions here with an updated date. Changes apply in accordance with applicable law.",
-      "For questions about these terms, a vial label, or a batch report, use the Contact page. Include the product name and batch number when relevant.",
+      "We may update these terms when our products, services, or legal obligations change. We will post revisions here with an updated date. Changes apply in accordance with applicable law.",
+      "Use the Contact page for questions about these terms, a product label, or a batch report. Include the product name and batch number when relevant.",
     ],
   },
 ];

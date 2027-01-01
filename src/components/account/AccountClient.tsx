@@ -2,10 +2,14 @@
 
 import { useCallback, useEffect, useState } from "react";
 import type { ChangeEvent, FormEvent, ReactNode } from "react";
+import Image from "next/image";
 import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
 import {
   ArrowUpRight,
+  Check,
+  Eye,
+  EyeOff,
   ChevronRight,
   CreditCard,
   Download,
@@ -265,268 +269,268 @@ function AuthForms({
     }
   }
 
-  /* ==========================================
-     FORGOT PASSWORD
-  ========================================== */
+  const [register, setRegister] = useState(section === "register");
+  const [visible, setVisible] = useState(false);
+  const forgot = section === "lost-password";
+  const action = forgot ? "forgot" : register ? "register" : "login";
+  const buttonText = forgot
+    ? "Send Reset Link"
+    : register
+      ? "Create Account"
+      : "Sign In";
 
-  if (section === "lost-password") {
-    return (
-      <div className="mx-auto max-w-lg py-8 sm:py-12">
-        <section className="relative isolate overflow-hidden rounded-2xl border border-primary/15 border-t-2 border-t-secondary bg-white p-5 shadow-sm sm:p-9">
-          <header className="mb-7 text-center">
-            <span className="mx-auto flex size-14 items-center justify-center rounded-xl bg-linear-to-br from-primary-dark to-primary-light text-secondary-light">
-              <LockKeyhole size={28} strokeWidth={1.5} />
+  const switchMode = (next: boolean) => {
+    if (next === register || busy) return;
+    setRegister(next);
+    setVisible(false);
+    setMessage("");
+    setError("");
+    setForm((previous) => ({ ...previous, password: "" }));
+  };
+
+  const fieldClass =
+    "mt-2 h-12 w-full min-w-0 rounded-[14px] border border-black/10 bg-[#f7f7f7] px-4 font-sans text-base font-normal text-primary outline-none transition-colors placeholder:text-[#777] hover:border-black/20 focus:border-primary/60 focus:bg-white focus:ring-4 focus:ring-black/[0.04] sm:h-[50px] sm:text-sm";
+  const labelClass =
+    "block min-w-0 font-heading text-[13px] font-semibold text-primary";
+
+  return (
+    <section
+      aria-labelledby="auth-heading"
+      className="mx-auto grid w-full max-w-[1100px] overflow-hidden rounded-[26px] border border-black/[0.08] bg-white shadow-[0_18px_65px_rgba(0,0,0,0.065)] sm:rounded-[36px] lg:grid-cols-[47%_53%]"
+    >
+      {/* Product photography and account benefits */}
+      <div className="relative isolate flex min-h-[128px] flex-col justify-end overflow-hidden bg-[#ededed] p-5 sm:min-h-[170px] sm:p-8 lg:min-h-[610px] lg:p-10 xl:p-12">
+        <Image
+          src="/assets-v/home-img.png"
+          alt=""
+          fill
+          priority
+          sizes="(min-width: 1150px) 517px, (min-width: 1024px) 47vw, 100vw"
+          className="pointer-events-none -z-20 object-cover object-[center_40%] lg:object-top"
+        />
+        <div
+          aria-hidden="true"
+          className="absolute inset-0 -z-10 bg-linear-to-r from-[#f3f3f3] via-[#f3f3f3]/85 to-transparent lg:bg-linear-to-t lg:from-[#f2f2f2] lg:from-25% lg:via-[#f2f2f2]/95 lg:via-40% lg:to-transparent lg:to-73%"
+        />
+
+        <h2 className="mt-3 font-heading text-[clamp(1.35rem,5.5vw,2rem)] leading-[1.08] font-medium tracking-[-0.04em] text-primary normal-case lg:text-[clamp(2rem,3vw,2.65rem)]">
+          Your research.
+          <span className="block text-[#606060]">All in one place.</span>
+        </h2>
+        <ul className="mt-6 hidden space-y-3 lg:block">
+          {[
+            "Track your orders",
+            "Access batch reports",
+            "Manage shipping addresses",
+          ].map((benefit) => (
+            <li
+              key={benefit}
+              className="flex items-center gap-3 font-sans text-sm text-primary"
+            >
+              <span className="grid size-5 place-items-center rounded-full border border-black/10 bg-white shadow-sm">
+                <Check size={12} strokeWidth={2} aria-hidden="true" />
+              </span>
+              {benefit}
+            </li>
+          ))}
+        </ul>
+      </div>
+
+      <div className="flex min-w-0 flex-col justify-center px-5 py-7 sm:px-10 sm:py-10 lg:px-12 xl:px-16">
+        <div className="mx-auto w-full max-w-[450px]">
+          {!forgot && (
+            <div
+              role="group"
+              aria-label="Account access"
+              className="grid grid-cols-2 rounded-full border border-black/[0.05] bg-[#f1f1f1] p-1.5"
+            >
+              {["Sign In", "Create Account"].map((label, i) => {
+                const active = register === (i === 1);
+                return (
+                  <button
+                    key={label}
+                    type="button"
+                    aria-pressed={active}
+                    disabled={busy}
+                    onClick={() => switchMode(i === 1)}
+                    className={`min-h-11 rounded-full px-1 font-heading text-xs font-semibold transition-all focus-visible:outline-2 focus-visible:outline-primary sm:text-[13px] ${active ? "bg-white text-primary shadow-[0_2px_8px_rgba(0,0,0,0.09)]" : "text-muted hover:text-primary"}`}
+                  >
+                    {label}
+                  </button>
+                );
+              })}
+            </div>
+          )}
+
+          <h1
+            id="auth-heading"
+            className="mt-7 font-heading text-[clamp(1.85rem,4vw,2.75rem)] leading-[1.1] font-medium tracking-[-0.045em] text-primary normal-case sm:mt-9"
+          >
+            {forgot ? "Reset your " : register ? "Create your " : "Welcome "}
+            <span className="text-[#666]">
+              {forgot ? "password" : register ? "account" : "back"}
             </span>
-
-            <h2 className="font-heading mt-5 text-3xl font-bold tracking-tight text-primary">
-              Reset Your Password.
-            </h2>
-
-            <p className="mx-auto mt-2 max-w-xs text-sm leading-relaxed text-muted">
-              Enter your account email to request a password reset.
-            </p>
-          </header>
-
-          <form onSubmit={(e) => submit(e, "forgot")} className="space-y-5">
-            <Field
-              label="Email address"
-              name="email"
-              type="email"
-              value={form.email}
-              onChange={change}
-              autoComplete="email"
-            />
-
-            <button
-              type="submit"
-              disabled={busy}
-              className="btn-primary w-full"
-            >
-              {busy ? "Please wait..." : "Request Password Reset"}
-            </button>
-          </form>
-
-          {message && (
-            <p
-              role="status"
-              className="mt-4 rounded-xl border border-primary/15 bg-white/80 p-3 text-xs leading-relaxed text-primary-dark"
-            >
-              {message}
-            </p>
-          )}
-
-          {error && (
-            <p
-              role="alert"
-              className="mt-4 rounded-xl border border-red-100 bg-red-50 p-3 text-xs text-red-600"
-            >
-              {error}
-            </p>
-          )}
-
-          <p className="mt-4 text-center text-[11px] leading-relaxed text-muted">
-            Development mode: reset links are printed in the server terminal.
+          </h1>
+          <p className="mt-3 font-sans text-sm leading-relaxed text-muted">
+            {forgot
+              ? "Enter your account email to request a password reset link."
+              : register
+                ? "Save your addresses and keep track of your EVEXIA orders."
+                : "Sign in to access your EVEXIA account."}
           </p>
 
-          <div className="mt-6 border-t border-primary/10 pt-5 text-center">
-            <Link
-              href="/account"
-              className="text-sm font-semibold text-primary-dark underline-offset-4 hover:text-secondary-dark hover:underline"
-            >
-              Back to Sign In
-            </Link>
-          </div>
-        </section>
-      </div>
-    );
-  }
-
-  /* ==========================================
-     LOGIN & REGISTRATION
-  ========================================== */
-  return (
-    <div className="mx-auto max-w-6xl py-8 sm:py-12">
-      <div className="grid overflow-hidden rounded-3xl border border-primary/15 bg-white shadow-[0_12px_50px_rgba(2,28,48,0.08)] lg:grid-cols-2">
-        {/* Sign In */}
-        <section
-          aria-labelledby="signin-heading"
-          className="flex min-w-0 flex-col p-5 sm:p-8 lg:p-10"
-        >
-          <header className="mb-7">
-            <h2
-              id="signin-heading"
-              className="font-heading text-[clamp(1.8rem,3vw,2.4rem)] leading-tight font-bold tracking-[-0.035em] text-primary"
-            >
-              Welcome Back.
-            </h2>
-
-            <p className="mt-2 text-sm text-muted">
-              Sign in to your Elightened account.
-            </p>
-          </header>
-
-          <form onSubmit={(e) => submit(e, "login")} className="space-y-5">
-            <Field
-              label="Email address"
-              name="email"
-              type="email"
-              value={form.email}
-              onChange={change}
-              autoComplete="email"
-            />
-
-            <Field
-              label="Password"
-              name="password"
-              type="password"
-              value={form.password}
-              onChange={change}
-              autoComplete="current-password"
-            />
-
-            <div className="flex justify-end">
-              <Link
-                href="/account/lost-password"
-                className="text-xs font-semibold text-primary-dark underline-offset-4 hover:underline"
-              >
-                Forgot password?
-              </Link>
-            </div>
-
-            <button
-              type="submit"
-              disabled={busy}
-              className="btn-primary w-full"
-            >
-              {busy ? "Please wait..." : "Sign In"}
-            </button>
-          </form>
-
-          {/* Account Benefits */}
-          <div className="mt-auto pt-8">
-            <div className="rounded-xl border border-primary/10 bg-surface p-4 sm:p-5">
-              <h3 className="font-heading text-sm font-semibold text-secondary">
-                Your Research, Organized.
-              </h3>
-
-              <ul className="mt-3 space-y-3">
-                {[
-                  { icon: Package, label: "Manage your orders" },
-                  { icon: FileCheck2, label: "Access batch documentation" },
-                  { icon: MapPin, label: "Manage shipping addresses" },
-                ].map(({ icon: Icon, label }) => (
-                  <li
-                    key={label}
-                    className="flex items-center gap-3 text-xs text-muted"
-                  >
-                    <Icon
-                      size={16}
-                      strokeWidth={1.7}
-                      className="shrink-0 text-primary-dark"
-                      aria-hidden="true"
+          <form
+            key={action}
+            onSubmit={(e) => submit(e, action)}
+            aria-busy={busy}
+            className="mt-7 space-y-5"
+          >
+            {!forgot && register && (
+              <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+                {(["first_name", "last_name"] as const).map((name) => (
+                  <label key={name} className={labelClass}>
+                    {name === "first_name" ? "First name" : "Last name"}
+                    <input
+                      name={name}
+                      autoComplete={
+                        name === "first_name" ? "given-name" : "family-name"
+                      }
+                      value={form[name]}
+                      onChange={change}
+                      required
+                      className={fieldClass}
                     />
-
-                    {label}
-                  </li>
+                  </label>
                 ))}
-              </ul>
-            </div>
-          </div>
-        </section>
+              </div>
+            )}
 
-        {/* Create Account */}
-        <section
-          aria-labelledby="register-heading"
-          className="relative isolate min-w-0 overflow-hidden border-t border-secondary/25 bg-linear-to-br from-primary-dark via-primary to-primary-light p-5 sm:p-8 lg:border-t-0 lg:border-l lg:p-10 [&_label]:text-white [&_input]:text-primary-dark"
-        >
-          <div
-            aria-hidden="true"
-            className="pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(ellipse_at_bottom_right,var(--color-secondary)_0%,transparent_65%)] opacity-15"
-          />
-          <header className="mb-7">
-            <h2
-              id="register-heading"
-              className="font-heading text-[clamp(1.8rem,3vw,2.4rem)] leading-tight font-bold tracking-[-0.035em] text-white"
-            >
-              Create an <span className="text-secondary-light">Account.</span>
-            </h2>
-
-            <p className="mt-2 text-sm text-white/75">
-              Manage your orders and research documents.
-            </p>
-          </header>
-
-          <form onSubmit={(e) => submit(e, "register")} className="space-y-5">
-            <div className="grid grid-cols-2 gap-3 sm:gap-4">
-              <Field
-                label="First name"
-                name="first_name"
-                value={form.first_name}
+            <label className={labelClass}>
+              Email address
+              <input
+                name="email"
+                type="email"
+                autoComplete={action === "login" ? "username" : "email"}
+                required
+                value={form.email}
                 onChange={change}
-                autoComplete="given-name"
+                placeholder="you@example.com"
+                className={fieldClass}
               />
+            </label>
 
-              <Field
-                label="Last name"
-                name="last_name"
-                value={form.last_name}
-                onChange={change}
-                autoComplete="family-name"
-              />
-            </div>
+            {!forgot && (
+              <div>
+                <label htmlFor="account-password" className={labelClass}>
+                  Password
+                </label>
+                <div className="relative mt-2">
+                  <input
+                    id="account-password"
+                    name="password"
+                    type={visible ? "text" : "password"}
+                    required
+                    minLength={register ? 8 : undefined}
+                    autoComplete={
+                      register ? "new-password" : "current-password"
+                    }
+                    value={form.password}
+                    onChange={change}
+                    placeholder={
+                      register ? "At least 8 characters" : "Enter your password"
+                    }
+                    className={fieldClass + " mt-0! pr-14!"}
+                  />
+                  <button
+                    type="button"
+                    aria-label={visible ? "Hide password" : "Show password"}
+                    onClick={() => setVisible((v) => !v)}
+                    className="absolute top-1/2 right-1 grid size-11 -translate-y-1/2 place-items-center rounded-full text-muted hover:text-primary focus-visible:outline-2"
+                  >
+                    {visible ? (
+                      <EyeOff size={18} aria-hidden="true" />
+                    ) : (
+                      <Eye size={18} aria-hidden="true" />
+                    )}
+                  </button>
+                </div>
+                {register ? (
+                  <p className="mt-2 text-xs text-muted">
+                    Use at least 8 characters.
+                  </p>
+                ) : (
+                  <div className="mt-3 text-right">
+                    <Link
+                      href="/account/lost-password"
+                      className="text-xs font-semibold text-primary underline-offset-4 hover:underline"
+                    >
+                      Forgot password?
+                    </Link>
+                  </div>
+                )}
+              </div>
+            )}
 
-            <Field
-              label="Email address"
-              name="email"
-              type="email"
-              value={form.email}
-              onChange={change}
-              autoComplete="email"
-            />
-
-            <div>
-              <Field
-                label="Password"
-                name="password"
-                type="password"
-                minLength={8}
-                value={form.password}
-                onChange={change}
-                autoComplete="new-password"
-              />
-
-              <p className="mt-2 text-xs text-white/75">
-                Minimum 8 characters.
+            {error && (
+              <p
+                role="alert"
+                className="rounded-xl bg-red-50 px-4 py-3 text-sm text-red-700"
+              >
+                {error}
               </p>
-            </div>
+            )}
+            {message && (
+              <p
+                role="status"
+                className="rounded-xl bg-[#f3f3f3] px-4 py-3 text-sm text-primary"
+              >
+                {message}
+              </p>
+            )}
 
             <button
               type="submit"
               disabled={busy}
-              className="btn-primary w-full ring-1 ring-secondary/60"
+              className="btn-primary group h-[54px]! w-full px-12! disabled:cursor-wait disabled:opacity-60"
             >
-              {busy ? "Please wait..." : "Create Account"}
+              {busy ? "Please wait…" : buttonText}
+              <span
+                aria-hidden="true"
+                className="absolute right-1.5 grid size-10 place-items-center rounded-full border border-white/20 bg-white/10 transition-transform group-enabled:group-hover:rotate-45 motion-reduce:transition-none"
+              >
+                <ArrowUpRight size={19} strokeWidth={1.65} />
+              </span>
             </button>
-
-            <p className="flex items-center justify-center gap-2 text-xs text-white/75">
-              <LockKeyhole size={13} strokeWidth={1.7} />
-              Your research account
-            </p>
           </form>
-        </section>
-      </div>
 
-      {error && (
-        <p
-          role="alert"
-          className="mt-4 rounded-xl border border-red-100 bg-red-50 px-4 py-3 text-sm text-red-600"
-        >
-          {error}
-        </p>
-      )}
-    </div>
+          <div className="mt-6 border-t border-black/[0.08] pt-5 text-center text-[13px] text-muted">
+            {forgot ? (
+              <Link
+                href="/account"
+                className="font-semibold text-primary hover:underline"
+              >
+                Back to sign in
+              </Link>
+            ) : (
+              <>
+                {register ? "Already have an account? " : "New to EVEXIA? "}
+                <button
+                  type="button"
+                  disabled={busy}
+                  onClick={() => switchMode(!register)}
+                  className="font-semibold text-primary underline-offset-4 hover:underline"
+                >
+                  {register ? "Sign In" : "Create Account"}
+                </button>
+              </>
+            )}
+          </div>
+        </div>
+      </div>
+    </section>
   );
 }
+
 function Orders({ orders }: { orders: AccountOrder[] }) {
   return (
     <Panel
@@ -961,17 +965,21 @@ export default function AccountClient({
   const active = nav.find((n) => n.slug === section) || nav[0];
   return (
     <main className="min-h-screen bg-surface">
-      <PageHero
-        breadcrumb="My Account"
-        title={user && section !== "dashboard" ? active.label : "My"}
-        highlight={user && section !== "dashboard" ? undefined : "Account."}
-        description={
-          user
-            ? "Manage your account and orders."
-            : "Sign in or create an account."
-        }
-      />
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      {ready && user && section !== "reset-password" && (
+        <PageHero
+          breadcrumb="My Account"
+          title={user && section !== "dashboard" ? active.label : "My"}
+          highlight={user && section !== "dashboard" ? undefined : "Account."}
+          description={
+            user
+              ? "Manage your account and orders."
+              : "Sign in or create an account."
+          }
+        />
+      )}
+      <div
+        className={`mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 ${!ready || !user || section === "reset-password" ? "pt-28 pb-12 sm:pt-32 lg:pt-36 lg:pb-20" : ""}`}
+      >
         {!ready ? (
           <p role="status" className="py-16 text-[15px] text-muted">
             Loading account...
@@ -985,6 +993,7 @@ export default function AccountClient({
           </div>
         ) : !user ? (
           <AuthForms
+            key={section}
             section={section}
             onSuccess={() => {
               reload();

@@ -34,11 +34,11 @@ const config: NextConfig = {
         destination: "/",
         permanent: false,
       },
-      {
-        source: "/shop",
-        destination: "/",
-        permanent: false,
-      },
+      // {
+      //   source: "/shop",
+      //   destination: "/",
+      //   permanent: false,
+      // },
       {
         source: "/contact",
         destination: "/",

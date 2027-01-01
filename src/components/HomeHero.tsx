@@ -17,6 +17,8 @@ import {} from "lucide-react";
 
 let aosInitialized = false;
 
+const heroWords = ["Research", "Science", "Discovery"];
+
 const heroFeatures = [
   {
     title: "≥99%+",
@@ -131,21 +133,42 @@ export default function HomeHero() {
               Batch Tested
             </span>
           </div>
-          {/* Heading */}
+          {/* ==========================================
+    ANIMATED HERO HEADING
+========================================== */}
+
           <h1
             id="hero-heading"
             data-aos="fade-up"
             data-aos-delay="150"
             className="font-heading text-[clamp(2rem,8.5vw,3.5rem)] leading-[1.1] font-medium tracking-[0.025em] text-primary uppercase lg:text-[clamp(2.6rem,4.1vw,4.125rem)]"
           >
-            <span className="block">Precision in</span>{" "}
-            <span className="block">Research</span>
+            {/* Static Heading */}
+            <span className="block">Precision in</span>
+
+            {/* Accessible Heading */}
+            <span className="sr-only"> Research</span>
+
+            {/* Animated Words */}
+            <span aria-hidden="true" className="relative grid overflow-hidden">
+              {heroWords.map((word, index) => (
+                <span
+                  key={word}
+                  className="evexia-hero-word col-start-1 row-start-1 block whitespace-nowrap"
+                  style={{
+                    animationDelay: `${index * 3 - 0.6}s`,
+                  }}
+                >
+                  {word}
+                </span>
+              ))}
+            </span>
           </h1>
           {/* Description */}
           <p
             data-aos="fade-up"
             data-aos-delay="250"
-            className="mt-5 max-w-[490px] font-sans text-sm leading-[1.6] font-normal text-muted sm:text-base lg:text-[17px]"
+            className="mt-5 max-w-[490px] font-sans text-md leading-[1.6] font-normal text-muted sm:text-base md:text-xl"
           >
             Explore EVEXIA’s collection of research peptides and laboratory
             compounds, developed exclusively for scientific investigation and
@@ -259,6 +282,57 @@ export default function HomeHero() {
           </div>
         </div>
       </div>
+      {/* ==========================================
+          HERO WORD ANIMATION
+      ========================================== */}
+
+      <style jsx global>{`
+        .evexia-hero-word {
+          opacity: 0;
+          transform: translate3d(0, 110%, 0);
+          filter: blur(7px);
+          will-change: transform, opacity, filter;
+
+          animation: evexia-word-reveal 9s cubic-bezier(0.65, 0, 0.35, 1)
+            infinite;
+        }
+
+        @keyframes evexia-word-reveal {
+          0% {
+            opacity: 0;
+            transform: translate3d(0, 110%, 0);
+            filter: blur(7px);
+          }
+
+          6.66%,
+          33.33% {
+            opacity: 1;
+            transform: translate3d(0, 0, 0);
+            filter: blur(0);
+          }
+
+          40%,
+          100% {
+            opacity: 0;
+            transform: translate3d(0, -110%, 0);
+            filter: blur(7px);
+          }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+          .evexia-hero-word {
+            animation: none;
+            opacity: 0;
+            transform: none;
+            filter: none;
+            will-change: auto;
+          }
+
+          .evexia-hero-word:first-child {
+            opacity: 1;
+          }
+        }
+      `}</style>
     </section>
   );
 }

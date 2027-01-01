@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import type { FormEvent, ReactNode } from "react";
+import type { FormEvent } from "react";
 import Link from "next/link";
 import Image from "next/image";
 
@@ -14,10 +14,18 @@ import {
   PackageCheck,
   PackageSearch,
   Search,
-  ShieldCheck,
   Truck,
+  ArrowUpRight,
+  ArrowRight,
+  Plane,
+  LoaderCircle,
+  Headset,
+  ScanLine,
+  CircleAlert,
 } from "lucide-react";
-import PageHero from "@/components/PageHero";
+
+import type { ReactNode } from "react";
+import { Wifi, Signal, BatteryFull } from "lucide-react";
 
 interface DemoOrder {
   id: string;
@@ -96,89 +104,141 @@ const statusLabels = {
   delivered: "Delivered",
 };
 
-function PhoneFrame({ children }: { children: ReactNode }) {
+function DeliveryRoute({
+  progress,
+  delivered,
+  idle,
+}: {
+  progress: number;
+  delivered: boolean;
+  idle: boolean;
+}) {
   return (
-    <div className="relative mx-auto w-full max-w-[320px]">
-      {/* Silent Button */}
-      <span className="absolute top-[85px] -left-[3px] h-7 w-1 rounded-l-md bg-[#454b4d]" />
+    <div
+      aria-hidden="true"
+      className="relative mx-auto mt-3 w-full max-w-[420px]"
+    >
+      <svg
+        viewBox="0 0 400 155"
+        fill="none"
+        className="w-full overflow-visible"
+      >
+        {/* Decorative Map Lines */}
 
-      {/* Volume Buttons */}
-      <span className="absolute top-[130px] -left-[3px] h-12 w-1 rounded-l-md bg-[#454b4d]" />
-      <span className="absolute top-[190px] -left-[3px] h-12 w-1 rounded-l-md bg-[#454b4d]" />
+        <g stroke="#ffffff" strokeWidth="0.65" strokeOpacity="0.07">
+          {Array.from({ length: 8 }).map((_, index) => (
+            <path
+              key={index}
+              d={`
+                M -20 ${35 + index * 13}
+                C 80 ${-10 + index * 13},
+                  150 ${150 + index * 8},
+                  240 ${65 + index * 9}
+                S 350 ${20 + index * 8},
+                  430 ${90 + index * 8}
+              `}
+            />
+          ))}
+        </g>
 
-      {/* Power Button */}
-      <span className="absolute top-[155px] -right-[3px] h-16 w-1 rounded-r-md bg-[#454b4d]" />
+        {/* Inactive Route */}
 
-      {/* Metallic Frame */}
-      <div className="relative rounded-[48px] border-2 border-[#737b7d] bg-linear-to-br from-[#555d60] via-[#181d20] to-[#40484b] p-[5px] shadow-[0_30px_65px_rgba(8,13,16,0.18),0_5px_12px_rgba(8,13,16,0.12)]">
-        {/* Black Bezel */}
-        <div className="rounded-[43px] bg-[#080d10] p-[7px]">
-          {/* Phone Screen */}
-          <div className="relative flex h-[500px] flex-col overflow-hidden rounded-[36px] bg-white sm:h-[560px]">
-            {/* Status Bar */}
-            <div className="relative z-30 flex h-12 shrink-0 items-center justify-between bg-white px-5">
-              <span className="text-xs font-bold text-dark">9:41</span>
+        <path
+          d="M30 115 C115 -15 285 -15 370 115"
+          stroke="#ffffff"
+          strokeOpacity="0.3"
+          strokeWidth="1.5"
+          strokeDasharray="5 7"
+          strokeLinecap="round"
+        />
 
-              {/* Dynamic Island */}
-              <div className="absolute top-2.5 left-1/2 flex h-[25px] w-[90px] -translate-x-1/2 items-center justify-end rounded-full bg-black px-2">
-                <span className="size-2.5 rounded-full border border-[#252d3a] bg-[#101725]" />
-              </div>
+        {/* Active Route */}
 
-              {/* Signal, Wi-Fi & Battery */}
-              <div className="flex items-center gap-1">
-                <svg
-                  width="15"
-                  height="12"
-                  viewBox="0 0 15 12"
-                  fill="currentColor"
-                  aria-hidden="true"
-                >
-                  <rect x="0" y="8" width="2.5" height="4" rx="0.7" />
-                  <rect x="4" y="5" width="2.5" height="7" rx="0.7" />
-                  <rect x="8" y="2.5" width="2.5" height="9.5" rx="0.7" />
-                  <rect x="12" y="0" width="2.5" height="12" rx="0.7" />
-                </svg>
+        <path
+          d="M30 115 C115 -15 285 -15 370 115"
+          stroke="#ffffff"
+          strokeWidth="1.8"
+          strokeLinecap="round"
+          pathLength={100}
+          strokeDasharray="100 100"
+          strokeDashoffset={idle ? 100 : 100 - progress}
+          className="transition-[stroke-dashoffset] duration-[1200ms] ease-out motion-reduce:transition-none"
+        />
 
-                <svg
-                  width="14"
-                  height="12"
-                  viewBox="0 0 14 12"
-                  fill="none"
-                  stroke="currentColor"
-                  strokeWidth="1.6"
-                  strokeLinecap="round"
-                  aria-hidden="true"
-                >
-                  <path d="M1 3.5C4.5 0 9.5 0 13 3.5" />
-                  <path d="M3.5 6C5.5 4 8.5 4 10.5 6" />
-                  <path d="M6 8.5C6.5 8 7.5 8 8 8.5" />
-                  <circle cx="7" cy="10.5" r=".5" />
-                </svg>
+        {/* Starting Point */}
 
-                <div className="relative h-[10px] w-[20px] rounded-[3px] border border-dark/70 p-px">
-                  <div className="h-full w-[85%] rounded-[1px] bg-dark" />
-                  <span className="absolute top-[2px] -right-[3px] h-1 w-[2px] rounded-r bg-dark/60" />
-                </div>
-              </div>
-            </div>
+        <circle cx="30" cy="115" r="18" fill="#ffffff" fillOpacity="0.06" />
 
-            {/* Screen Content */}
-            <div className="min-h-0 flex-1 overflow-y-auto overscroll-contain [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
-              {children}
-            </div>
+        <circle cx="30" cy="115" r="11" stroke="#ffffff" strokeOpacity="0.4" />
 
-            {/* Home Indicator */}
-            <div className="flex h-6 shrink-0 items-center justify-center border-t border-primary/5 bg-white">
-              <span className="h-[4px] w-[105px] rounded-full bg-dark" />
-            </div>
-          </div>
-        </div>
+        <circle cx="30" cy="115" r="5" fill="#ffffff" />
+
+        {/* Destination */}
+
+        <circle cx="370" cy="115" r="18" fill="#ffffff" fillOpacity="0.06" />
+
+        <circle cx="370" cy="115" r="11" stroke="#ffffff" strokeOpacity="0.4" />
+
+        <circle
+          cx="370"
+          cy="115"
+          r="5"
+          fill={delivered ? "#ffffff" : "#242424"}
+          stroke="#ffffff"
+          strokeWidth="1.5"
+        />
+
+        {/* Animated Plane */}
+
+        {!delivered && (
+          <g>
+            <animateMotion
+              dur="6s"
+              repeatCount="indefinite"
+              rotate="auto"
+              path="M30 115 C115 -15 285 -15 370 115"
+              calcMode="paced"
+            />
+
+            <circle r="20" fill="#ffffff" fillOpacity="0.08" />
+
+            <circle
+              r="14"
+              fill="#242424"
+              stroke="#ffffff"
+              strokeOpacity="0.25"
+            />
+
+            <g transform="rotate(45)">
+              <Plane
+                x={-9}
+                y={-9}
+                width={18}
+                height={18}
+                color="#ffffff"
+                strokeWidth={1.6}
+              />
+            </g>
+          </g>
+        )}
+      </svg>
+
+      {/* Route Labels */}
+
+      <div className="-mt-3 flex items-center justify-between px-1">
+        <span className="font-heading text-[9px] font-medium tracking-[0.15em] text-white/60 uppercase sm:text-[10px]">
+          Dispatch
+        </span>
+
+        <span className="font-heading text-[9px] font-medium tracking-[0.15em] text-white/60 uppercase sm:text-[10px]">
+          Destination
+        </span>
       </div>
     </div>
   );
 }
 
-function TrackingPhone({
+function TrackingCard({
   phase,
   order,
   currentStep,
@@ -189,290 +249,496 @@ function TrackingPhone({
   currentStep: number;
   progress: number;
 }) {
+  const found = phase === "found" && order !== null;
+  const delivered = order?.status === "delivered";
+
   return (
     <aside
-      aria-label="Order tracking preview"
-      className="relative mx-auto w-full min-w-0"
+      aria-label="Shipment tracking preview"
+      aria-busy={phase === "loading"}
+      className="relative isolate mx-auto flex w-full max-w-[500px] items-center justify-center"
     >
-      <PhoneFrame>
-        {/* =====================================
-            APP HEADER
-        ===================================== */}
+      {/* ==========================================
+          AMBIENT SILVER BACKGROUND
+      ========================================== */}
 
-        <header className="hero-glass relative isolate border-b border-primary/15 px-5  py-5">
-          <div className="flex items-center justify-between gap-3">
-            <Link href="/" aria-label="elightened homepage">
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-[5%] -z-20 rounded-full bg-[#d7d7d7]/65 blur-[75px]"
+      />
+
+      {/* Ground Shadow */}
+
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute -bottom-4 left-1/2 -z-10 h-8 w-[68%] -translate-x-1/2 rounded-[100%] bg-black/20 blur-[22px]"
+      />
+
+      {/* ==========================================
+          FLOATING CRYSTALS
+      ========================================== */}
+
+      {/* Top Right Crystal */}
+
+      <div
+        aria-hidden="true"
+        className="tracking-crystal pointer-events-none absolute top-[5%] -right-[3%] -z-10 aspect-square w-[32%] select-none"
+      >
+        <Image
+          src="/assets-v/crystal.png"
+          alt=""
+          fill
+          sizes="165px"
+          className="object-contain opacity-85"
+        />
+      </div>
+
+      {/* Bottom Left Crystal */}
+
+      <div
+        aria-hidden="true"
+        className="tracking-crystal-alt pointer-events-none absolute bottom-[7%] -left-[2%] -z-10 aspect-square w-[30%] select-none"
+      >
+        <Image
+          src="/assets-v/crystal.png"
+          alt=""
+          fill
+          sizes="150px"
+          className="-rotate-45 object-contain opacity-90"
+        />
+      </div>
+
+      {/* Small Floating Crystal */}
+
+      <div
+        aria-hidden="true"
+        className="tracking-crystal-alt pointer-events-none absolute top-[22%] left-[3%] -z-10 hidden aspect-square w-[11%] select-none sm:block"
+      >
+        <Image
+          src="/assets-v/crystal.png"
+          alt=""
+          fill
+          sizes="60px"
+          className="rotate-45 object-contain"
+        />
+      </div>
+
+      {/* Small Right Crystal */}
+
+      <div
+        aria-hidden="true"
+        className="tracking-crystal pointer-events-none absolute right-[3%] bottom-[24%] -z-10 hidden aspect-square w-[9%] select-none sm:block"
+      >
+        <Image
+          src="/assets-v/crystal.png"
+          alt=""
+          fill
+          sizes="50px"
+          className="object-contain"
+        />
+      </div>
+
+      {/* ==========================================
+          IPHONE FRAME
+      ========================================== */}
+
+      <PhoneFrame>
+        {/* ==========================================
+            GRAPHITE APP HEADER
+        ========================================== */}
+
+        <div className="relative isolate overflow-hidden rounded-b-[30px] bg-[#181818] px-5 pt-2 pb-6">
+          {/* Graphite Background */}
+
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-0 -z-10"
+            style={{
+              background: `
+                radial-gradient(
+                  ellipse 90% 65% at 70% 65%,
+                  #353535 0%,
+                  transparent 100%
+                )
+              `,
+            }}
+          />
+
+          {/* App Navigation */}
+
+          <header className="flex items-center justify-between gap-3">
+            <Link href="/" aria-label="EVEXIA homepage">
               <Image
-                src="/assets-e/elightened.png"
-                alt="elightened"
-                width={130}
-                height={80}
-                className="h-auto w-20 object-contain"
+                src="/assets-v/evexia.png"
+                alt="EVEXIA"
+                width={200}
+                height={150}
+                className="h-auto w-[60px] object-contain brightness-0 invert"
               />
             </Link>
 
-            <span className="flex size-9 items-center justify-center rounded-full border border-primary/15 bg-white/80 text-primary-dark">
-              <Package size={18} strokeWidth={1.6} />
+            {/* Package Icon */}
+
+            <span className="flex size-9 items-center justify-center rounded-full border border-white/15 bg-white/[0.07] backdrop-blur-md">
+              <Package
+                size={18}
+                strokeWidth={1.5}
+                aria-hidden="true"
+                className="text-white"
+              />
+            </span>
+          </header>
+
+          {/* Animated Delivery Route */}
+
+          <DeliveryRoute
+            progress={progress}
+            delivered={delivered}
+            idle={!found}
+          />
+
+          {/* Current Shipment Status */}
+
+          <div aria-live="polite" className="mt-5 text-center">
+            <h2 className="font-heading text-[21px] leading-tight font-medium tracking-[-0.025em] text-white">
+              {phase === "loading"
+                ? "Locating Order"
+                : phase === "missing"
+                  ? "Order Not Found"
+                  : order
+                    ? statusLabels[order.status]
+                    : "Ready to Track"}
+            </h2>
+
+            <p className="mt-2 font-sans text-[11px] leading-relaxed text-white/65">
+              {phase === "loading"
+                ? "Checking your order details..."
+                : phase === "missing"
+                  ? "Please check your information."
+                  : order
+                    ? `Order #${order.id}`
+                    : "Your shipment journey starts here."}
+            </p>
+          </div>
+        </div>
+
+        {/* ==========================================
+            PHONE CONTENT
+        ========================================== */}
+
+        <div className="px-4 pt-5 pb-3">
+          {/* Shipment Progress */}
+
+          <div className="mb-5 flex items-center justify-between gap-2">
+            <h3 className="font-heading text-[13px] font-semibold tracking-[-0.015em] text-primary">
+              Shipment Journey
+            </h3>
+
+            <span className="inline-flex items-center justify-center rounded-full border border-black/[0.055] bg-[#f4f4f4] px-2.5 py-1.5 font-heading text-[9px] font-semibold text-primary">
+              {found ? `${Math.round(progress)}%` : "Preview"}
             </span>
           </div>
-        </header>
 
-        <div aria-live="polite" aria-busy={phase === "loading"}>
-          {/* =====================================
-              IDLE STATE
-          ===================================== */}
+          {/* ==========================================
+              VERTICAL SHIPMENT TIMELINE
+          ========================================== */}
 
-          {phase === "idle" && (
-            <div className="flex min-h-[350px] flex-col items-center justify-center px-5 py-7 text-center">
-              <div className="relative flex size-24 items-center justify-center rounded-full border border-primary/15 bg-linear-to-br from-white to-primary/15">
-                <span
-                  aria-hidden="true"
-                  className="absolute -inset-2 rounded-full border border-dashed border-primary/30 motion-safe:animate-[spin_20s_linear_infinite]"
-                />
+          <ol className="relative">
+            {STEPS.map((step, index) => {
+              const Icon = step.icon;
 
-                <PackageSearch
-                  size={40}
-                  strokeWidth={1.3}
-                  className="text-primary-dark"
-                />
-              </div>
+              const completed = found && index < currentStep;
+              const current = found && index === currentStep;
+              const reached = found && index <= currentStep;
+              const last = index === STEPS.length - 1;
 
-              <h3 className="font-heading mt-7 text-2xl font-semibold tracking-tight text-dark">
-                Ready to Track.
-              </h3>
-
-              <p className="mt-3 max-w-[230px] text-xs leading-6 text-muted">
-                Enter your order details to view shipment progress.
-              </p>
-            </div>
-          )}
-
-          {/* =====================================
-              LOADING STATE
-          ===================================== */}
-
-          {phase === "loading" && (
-            <div className="flex min-h-[350px] flex-col items-center justify-center px-5 text-center">
-              <div className="flex size-20 items-center justify-center rounded-full border border-primary/15 bg-primary/2">
-                <span className="size-10 animate-spin rounded-full border-[3px] border-primary/15 border-t-primary-dark motion-reduce:animate-none" />
-              </div>
-
-              <h3 className="font-heading mt-6 text-xl font-semibold text-dark">
-                Finding Your Order.
-              </h3>
-
-              <p className="mt-3 text-xs text-muted">
-                Checking your order details...
-              </p>
-            </div>
-          )}
-
-          {/* =====================================
-              NOT FOUND STATE
-          ===================================== */}
-
-          {phase === "missing" && (
-            <div className="flex min-h-[350px] flex-col items-center justify-center px-5 text-center">
-              <span className="flex size-20 items-center justify-center rounded-full border border-primary/15 bg-primary/2 text-primary-dark">
-                <Search size={34} strokeWidth={1.5} />
-              </span>
-
-              <h3 className="font-heading mt-6 text-xl font-semibold text-dark">
-                Order Not Found.
-              </h3>
-
-              <p className="mt-3 max-w-[240px] text-xs leading-6 text-muted">
-                Check your order number and billing email, then try again.
-              </p>
-            </div>
-          )}
-
-          {/* =====================================
-              ORDER FOUND
-          ===================================== */}
-
-          {phase === "found" && order && (
-            <div className="px-4 py-5">
-              {/* Current Status */}
-
-              <div className="text-center">
-                <span className="inline-flex items-center gap-1.5 rounded-full border border-primary/20 bg-primary/10 px-3 py-1.5 text-[9px] font-bold tracking-wider text-primary-dark uppercase">
-                  <span className="size-1.5 rounded-full bg-primary motion-safe:animate-pulse" />
-                  Demo Shipment
-                </span>
-
-                <h3 className="font-heading mt-3 text-[25px] leading-tight font-bold tracking-tight text-dark">
-                  {statusLabels[order.status]}
-                </h3>
-
-                <p className="mt-1.5 text-xs text-muted">{order.id}</p>
-              </div>
-
-              {/* Delivery Progress */}
-
-              <div className="mt-5 rounded-2xl border border-primary/15 bg-linear-to-br from-white to-primary/10 p-3.5">
-                <div className="flex items-center justify-between gap-2">
-                  <span className="text-[10px] font-semibold text-dark">
-                    Shipment Progress
-                  </span>
-
-                  <span className="text-xs font-bold text-primary-dark">
-                    {Math.round(progress)}%
-                  </span>
-                </div>
-
-                <div
-                  role="progressbar"
-                  aria-label="Shipment progress"
-                  aria-valuenow={progress}
-                  aria-valuemin={0}
-                  aria-valuemax={100}
-                  className="mt-3 h-2 overflow-hidden rounded-full bg-primary/15"
+              return (
+                <li
+                  key={step.key}
+                  aria-current={current ? "step" : undefined}
+                  className="relative flex gap-3"
                 >
+                  {/* Timeline Icon */}
+
+                  <div className="relative flex w-9 shrink-0 flex-col items-center">
+                    {/* Connecting Line */}
+
+                    {!last && (
+                      <span
+                        aria-hidden="true"
+                        className="absolute top-9 bottom-0 left-1/2 w-[1.5px] -translate-x-1/2 overflow-hidden bg-black/10"
+                      >
+                        <span
+                          className={`block size-full origin-top bg-primary transition-transform duration-700 ease-out motion-reduce:transition-none ${
+                            completed ? "scale-y-100" : "scale-y-0"
+                          }`}
+                          style={{
+                            transitionDelay: `${index * 100}ms`,
+                          }}
+                        />
+                      </span>
+                    )}
+
+                    {/* Step Circle */}
+
+                    <span
+                      className={`relative z-10 flex size-9 shrink-0 items-center justify-center rounded-full border transition-all duration-500 ${
+                        current
+                          ? "border-primary bg-primary text-white shadow-[0_3px_10px_rgba(0,0,0,0.16)]"
+                          : completed
+                            ? "border-primary bg-primary text-white"
+                            : "border-black/[0.07] bg-linear-to-br from-white via-[#f7f7f7] to-[#e8e8e8] text-[#909090]"
+                      }`}
+                    >
+                      {/* Active Halo */}
+
+                      {current && !last && (
+                        <span
+                          aria-hidden="true"
+                          className="absolute -inset-1 rounded-full border border-primary/25 motion-safe:animate-pulse"
+                        />
+                      )}
+
+                      {completed ? (
+                        <Check size={16} strokeWidth={2} aria-hidden="true" />
+                      ) : (
+                        <Icon size={16} strokeWidth={1.6} aria-hidden="true" />
+                      )}
+                    </span>
+                  </div>
+
+                  {/* Step Details */}
+
                   <div
-                    className="h-full rounded-full bg-linear-to-r from-primary-dark to-primary-light transition-[width] duration-700"
-                    style={{ width: `${progress}%` }}
+                    className={`min-w-0 flex-1 pt-0.5 ${last ? "" : "pb-5"}`}
+                  >
+                    <div className="flex flex-wrap items-center justify-between gap-1">
+                      <p
+                        className={`font-heading text-[12px] leading-tight tracking-[-0.015em] ${
+                          reached
+                            ? "font-semibold text-primary"
+                            : "font-medium text-muted"
+                        }`}
+                      >
+                        {step.label}
+                      </p>
+
+                      {current && (
+                        <span className="rounded-full bg-[#eeeeee] px-2 py-1 font-heading text-[8px] leading-none font-semibold text-primary">
+                          {last ? "Completed" : "Current"}
+                        </span>
+                      )}
+                    </div>
+
+                    <p className="mt-1 font-sans text-[10px] leading-[1.5] text-muted">
+                      {step.description}
+                    </p>
+                  </div>
+                </li>
+              );
+            })}
+          </ol>
+
+          {/* ==========================================
+              SHIPMENT DETAILS
+          ========================================== */}
+
+          {found && order && (
+            <>
+              <div className="mt-6 rounded-[18px] border border-black/[0.065] bg-linear-to-br from-[#fafafa] to-[#eeeeee] p-4">
+                {/* Delivery Information */}
+
+                <div className="flex items-center gap-2">
+                  <Truck
+                    size={17}
+                    strokeWidth={1.5}
+                    aria-hidden="true"
+                    className="text-primary"
                   />
+
+                  <h3 className="font-heading text-xs font-semibold text-primary">
+                    Delivery Details
+                  </h3>
                 </div>
 
-                <div className="mt-3 grid grid-cols-2 divide-x divide-primary/15 border-t border-primary/10 pt-3">
-                  <div>
-                    <p className="text-[10px] text-muted">Carrier</p>
+                <div className="mt-4 grid grid-cols-2 divide-x divide-black/10">
+                  <div className="pr-2">
+                    <p className="font-sans text-[10px] text-muted">Carrier</p>
 
-                    <p className="mt-1 text-xs font-semibold text-dark">
+                    <p className="mt-1 font-heading text-[11px] font-semibold text-primary">
                       {order.carrier}
                     </p>
                   </div>
 
                   <div className="pl-3">
-                    <p className="text-[10px] text-muted">Delivery</p>
+                    <p className="font-sans text-[10px] text-muted">Delivery</p>
 
-                    <p className="mt-1 text-xs font-semibold text-dark">
+                    <p className="mt-1 font-heading text-[11px] font-semibold text-primary">
                       {order.eta}
                     </p>
                   </div>
                 </div>
               </div>
 
-              {/* Shipment Timeline */}
-
-              <section className="mt-6">
-                <div className="mb-4 flex items-center justify-between">
-                  <h4 className="font-heading text-sm font-bold text-dark">
-                    Shipment Journey
-                  </h4>
-
-                  <span className="text-[10px] font-semibold text-primary-dark">
-                    {currentStep + 1}/{STEPS.length}
-                  </span>
-                </div>
-
-                <ol>
-                  {STEPS.map((step, index) => {
-                    const Icon = step.icon;
-                    const completed = index < currentStep;
-                    const current = index === currentStep;
-                    const reached = index <= currentStep;
-                    const last = index === STEPS.length - 1;
-
-                    return (
-                      <li
-                        key={step.key}
-                        aria-current={current ? "step" : undefined}
-                        className="flex gap-3"
-                      >
-                        {/* Timeline Icons */}
-
-                        <div className="flex flex-col items-center">
-                          <span
-                            className={`relative flex size-9 shrink-0 items-center justify-center rounded-full border ${
-                              reached
-                                ? "border-primary/30 bg-primary/15 text-primary-dark"
-                                : "border-border bg-surface text-muted"
-                            }`}
-                          >
-                            {current && !last && (
-                              <span className="absolute -inset-1 rounded-full border border-primary/40 motion-safe:animate-pulse" />
-                            )}
-
-                            {completed ? (
-                              <Check size={16} strokeWidth={2} />
-                            ) : (
-                              <Icon size={16} strokeWidth={1.7} />
-                            )}
-                          </span>
-
-                          {!last && (
-                            <span
-                              className={`h-9 w-[2px] ${
-                                completed ? "bg-primary" : "bg-primary/10"
-                              }`}
-                            />
-                          )}
-                        </div>
-
-                        {/* Timeline Text */}
-
-                        <div className="min-w-0 flex-1 pt-1">
-                          <div className="flex flex-wrap items-center gap-1.5">
-                            <p
-                              className={`text-xs font-semibold ${
-                                reached ? "text-dark" : "text-muted"
-                              }`}
-                            >
-                              {step.label}
-                            </p>
-
-                            {current && (
-                              <span className="rounded-full bg-primary/10 px-2 py-0.5 text-[8px] font-bold text-primary-dark">
-                                {last ? "Completed" : "Current"}
-                              </span>
-                            )}
-                          </div>
-
-                          <p className="mt-1 text-[10px] leading-relaxed text-muted">
-                            {step.description}
-                          </p>
-                        </div>
-                      </li>
-                    );
-                  })}
-                </ol>
-              </section>
-
               {/* Order Items */}
 
-              <section className="mt-5 rounded-xl border border-primary/10 bg-primary/2 p-3.5">
-                <div className="mb-3 flex items-center gap-2">
-                  <Package size={16} className="text-primary-dark" />
+              <div className="mt-5">
+                <div className="mb-3 flex items-center justify-between">
+                  <h3 className="font-heading text-xs font-semibold text-primary">
+                    Order Items
+                  </h3>
 
-                  <h4 className="text-xs font-bold text-dark">Order Items</h4>
+                  <Package
+                    size={16}
+                    strokeWidth={1.5}
+                    aria-hidden="true"
+                    className="text-muted"
+                  />
                 </div>
 
-                <ul className="space-y-2">
-                  {order.items.map((item) => (
+                <ul className="divide-y divide-black/[0.065]">
+                  {order.items.map((item, index) => (
                     <li
-                      key={item.name}
-                      className="flex items-center justify-between gap-3"
+                      key={`${item.name}-${index}`}
+                      className="flex items-center justify-between gap-3 py-3"
                     >
-                      <span className="text-[11px] text-dark">{item.name}</span>
+                      <span className="font-heading text-[12px] font-medium text-primary">
+                        {item.name}
+                      </span>
 
-                      <span className="text-[11px] font-semibold text-primary-dark">
-                        ×{item.qty}
+                      <span className="rounded-full bg-[#f3f3f3] px-2.5 py-1 font-sans text-[11px] font-semibold text-primary">
+                        × {item.qty}
                       </span>
                     </li>
                   ))}
                 </ul>
-              </section>
+              </div>
 
-              <p className="mt-4 text-center text-[10px] leading-relaxed text-muted">
+              <p className="mt-4 text-center font-sans text-[10px] leading-relaxed text-muted">
                 Sample tracking record. Not live carrier information.
               </p>
+            </>
+          )}
+
+          {/* Idle State Footer */}
+
+          {phase === "idle" && (
+            <div className="mt-5 flex items-center justify-center gap-1.5 border-t border-black/[0.07] pt-4">
+              <LockKeyhole
+                size={12}
+                strokeWidth={1.5}
+                aria-hidden="true"
+                className="text-muted"
+              />
+
+              <span className="font-sans text-[10px] text-muted">
+                EVEXIA Tracking Preview
+              </span>
             </div>
           )}
         </div>
       </PhoneFrame>
     </aside>
+  );
+}
+
+function PhoneFrame({ children }: { children: ReactNode }) {
+  return (
+    <div className="relative mx-auto w-full max-w-[315px] sm:max-w-[345px]">
+      {/* ==========================================
+          PHYSICAL BUTTONS
+      ========================================== */}
+
+      {/* Silent Button */}
+      <span className="absolute top-[85px] -left-[3px] h-7 w-[4px] rounded-l-md bg-linear-to-b from-[#777777] via-[#333333] to-[#777777]" />
+
+      {/* Volume Up */}
+      <span className="absolute top-[135px] -left-[3px] h-12 w-[4px] rounded-l-md bg-linear-to-b from-[#888888] via-[#333333] to-[#777777]" />
+
+      {/* Volume Down */}
+      <span className="absolute top-[195px] -left-[3px] h-12 w-[4px] rounded-l-md bg-linear-to-b from-[#888888] via-[#333333] to-[#777777]" />
+
+      {/* Power Button */}
+      <span className="absolute top-[155px] -right-[3px] h-16 w-[4px] rounded-r-md bg-linear-to-b from-[#888888] via-[#333333] to-[#777777]" />
+
+      {/* ==========================================
+          TITANIUM OUTER FRAME
+      ========================================== */}
+
+      <div
+        className="relative rounded-[49px] p-[3px] shadow-[0_35px_75px_rgba(0,0,0,0.18),0_8px_20px_rgba(0,0,0,0.12)]"
+        style={{
+          background: `
+            linear-gradient(
+              135deg,
+              #a6a6a6 0%,
+              #494949 12%,
+              #e2e2e2 29%,
+              #777777 45%,
+              #252525 62%,
+              #bcbcbc 80%,
+              #515151 100%
+            )
+          `,
+        }}
+      >
+        {/* Inner Metallic Frame */}
+
+        <div className="rounded-[46px] border border-white/25 bg-[#222222] p-[3px]">
+          {/* Black Bezel */}
+
+          <div className="rounded-[43px] bg-[#090909] p-[7px]">
+            {/* ==========================================
+                PHONE SCREEN
+            ========================================== */}
+
+            <div className="relative flex h-[540px] flex-col overflow-hidden rounded-[36px] bg-white sm:h-[600px]">
+              {/* Status Bar */}
+
+              <div className="relative z-30 flex h-12 shrink-0 items-center justify-between bg-[#181818] px-5 text-white">
+                {/* Time */}
+
+                <span className="font-sans text-[12px] font-semibold tracking-tight">
+                  9:41
+                </span>
+
+                {/* Dynamic Island */}
+
+                <div className="absolute top-2.5 left-1/2 flex h-[26px] w-[96px] -translate-x-1/2 items-center justify-end rounded-full bg-black px-2">
+                  {/* Camera Lens */}
+
+                  <span className="relative flex size-3 items-center justify-center rounded-full border border-[#252525] bg-[#101010]">
+                    <span className="size-1.5 rounded-full bg-[#181e28] shadow-[inset_0_0_3px_rgba(255,255,255,0.12)]" />
+                  </span>
+                </div>
+
+                {/* Status Icons */}
+
+                <div className="flex items-center gap-1">
+                  <Signal size={14} strokeWidth={2.2} aria-hidden="true" />
+
+                  <Wifi size={14} strokeWidth={2} aria-hidden="true" />
+
+                  <BatteryFull size={19} strokeWidth={1.8} aria-hidden="true" />
+                </div>
+              </div>
+
+              {/* Scrollable Screen */}
+
+              <div className="min-h-0 flex-1 overflow-y-auto overscroll-contain [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+                {children}
+              </div>
+
+              {/* Home Indicator */}
+
+              <div className="flex h-6 shrink-0 items-center justify-center bg-white">
+                <span className="h-[4px] w-[105px] rounded-full bg-primary" />
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
   );
 }
 
@@ -485,7 +751,9 @@ export default function OrderTracker() {
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
 
-    if (!orderNumber.trim() || !email.trim()) return;
+    if (!orderNumber.trim() || !email.trim() || phase === "loading") {
+      return;
+    }
 
     setPhase("loading");
     setOrder(null);
@@ -493,6 +761,7 @@ export default function OrderTracker() {
     await new Promise((resolve) => setTimeout(resolve, 600));
 
     const number = orderNumber.trim().replace(/^#/, "").toLowerCase();
+
     const billingEmail = email.trim().toLowerCase();
 
     const found = DEMO_ORDERS.find(
@@ -504,6 +773,18 @@ export default function OrderTracker() {
 
     setOrder(found || null);
     setPhase(found ? "found" : "missing");
+
+    if (found && window.innerWidth < 1024) {
+      requestAnimationFrame(() => {
+        document.getElementById("tracking-results")?.scrollIntoView({
+          behavior: window.matchMedia("(prefers-reduced-motion: reduce)")
+            .matches
+            ? "instant"
+            : "smooth",
+          block: "start",
+        });
+      });
+    }
   }
 
   const currentStep = order
@@ -514,174 +795,290 @@ export default function OrderTracker() {
     currentStep >= 0 ? (currentStep / (STEPS.length - 1)) * 100 : 0;
 
   return (
-    <main className=" bg-white">
-      <section className="relative isolate overflow-hidden px-4 py-6 sm:px-6 lg:px-8 lg:py-8">
-        {/* Soft Background Gradient */}
+    <main className="min-h-screen bg-white">
+      <section className="relative isolate overflow-hidden px-5 pt-28 pb-14 sm:px-6 sm:pt-32 sm:pb-16 lg:px-8 lg:pt-40 lg:pb-24">
+        {/* ==========================================
+            SILVER BACKGROUND
+        ========================================== */}
+
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-0 -z-10 bg-linear-to-br from-white via-accent-light/60 to-white"
+          className="pointer-events-none absolute inset-0 -z-30"
+          style={{
+            background: `
+              radial-gradient(
+                ellipse 55% 80% at 75% 45%,
+                #eeeeee 0%,
+                transparent 80%
+              ),
+              linear-gradient(
+                180deg,
+                #f5f5f5 0%,
+                #fafafa 25%,
+                #ffffff 100%
+              )
+            `,
+          }}
         />
 
-        <div className="mx-auto grid max-w-[1100px] items-end gap-6 lg:grid-cols-[minmax(0,1.35fr)_minmax(0,1fr)] lg:gap-6">
-          {/* Tracking Form */}
-          <div className="relative mx-auto w-full max-w-[620px]">
-            <div className="relative overflow-hidden rounded-3xl border border-primary/10 bg-linear-to-br from-white via-white to-accent-light p-5 shadow-[0_10px_45px_rgba(2,28,48,0.06)] sm:p-8 lg:px-10 lg:py-9">
-              {/* Top Accent */}
-              <span
-                aria-hidden="true"
-                className="absolute inset-x-0 top-0 h-[3px] bg-linear-to-r from-primary-dark via-primary-light to-secondary"
-              />
+        {/* ==========================================
+            BACKGROUND WATERMARK
+        ========================================== */}
 
-              {/* Form Heading */}
-              <header className="mb-7">
-                <h2 className="font-heading text-[26px] leading-tight font-extrabold tracking-[-0.04em] text-primary sm:text-[34px]">
-                  Track Your{" "}
-                  <span className="bg-linear-to-r from-secondary-dark via-secondary to-secondary-dark bg-clip-text text-transparent">
-                    Order.
-                  </span>
-                </h2>
+        <span
+          aria-hidden="true"
+          className="pointer-events-none absolute -bottom-6 left-1/2 -z-20 hidden -translate-x-1/2 font-heading text-[17vw] leading-none font-light tracking-[0.025em] whitespace-nowrap text-black/[0.022] uppercase select-none lg:block"
+        >
+          EVEXIA
+        </span>
 
-                <p className="mt-2.5 font-sans text-sm leading-relaxed text-muted sm:text-[15px]">
-                  Enter your order number and billing email to check your
-                  shipment status.
-                </p>
-              </header>
+        {/* ==========================================
+            MAIN TRACKING GRID
+        ========================================== */}
 
-              {/* Tracking Form */}
-              <form onSubmit={handleSubmit} className="space-y-5">
-                {/* Order Number */}
-                <div>
-                  <label
-                    htmlFor="order-number"
-                    className="mb-2 block font-heading text-sm font-bold text-primary"
-                  >
-                    Order Number
-                  </label>
+        <div className="relative mx-auto grid w-full max-w-[1180px] items-center gap-12 lg:grid-cols-[1fr_1fr] lg:gap-16 xl:gap-24">
+          {/* ==========================================
+              LEFT — TRACKING FORM
+          ========================================== */}
 
-                  <div className="group relative">
-                    <Package
-                      size={19}
-                      strokeWidth={1.7}
-                      aria-hidden="true"
-                      className="pointer-events-none absolute top-1/2 left-4 -translate-y-1/2 text-primary/60 transition-colors duration-300 group-focus-within:text-primary"
-                    />
+          <div className="tracking-reveal relative z-10 mx-auto w-full max-w-[510px]">
+            {/* Main Heading */}
 
-                    <input
-                      id="order-number"
-                      type="text"
-                      required
-                      autoComplete="off"
-                      value={orderNumber}
-                      onChange={(event) => setOrderNumber(event.target.value)}
-                      placeholder="Enter your order number"
-                      className="h-12 w-full rounded-xl border border-primary/15 bg-surface/70 pr-4 pl-12 font-sans text-sm font-medium text-primary outline-none transition-all duration-300 placeholder:text-muted/80 hover:border-primary/30 focus:border-primary focus:bg-white focus:ring-3 focus:ring-primary/5 sm:h-13"
-                    />
-                  </div>
-                </div>
+            <h1 className="font-heading text-[clamp(2.3rem,5vw,4.25rem)] leading-[1.06] font-medium tracking-[0.005em] text-primary uppercase">
+              Track Your
+              <span className="block bg-linear-to-br from-[#929292] via-[#646464] to-[#323232] bg-clip-text text-transparent">
+                Order
+              </span>
+            </h1>
 
-                {/* Billing Email */}
-                <div>
-                  <label
-                    htmlFor="billing-email"
-                    className="mb-2 block font-heading text-sm font-bold text-primary"
-                  >
-                    Billing Email
-                  </label>
+            {/* Description */}
 
-                  <div className="group relative">
-                    <Mail
-                      size={19}
-                      strokeWidth={1.7}
-                      aria-hidden="true"
-                      className="pointer-events-none absolute top-1/2 left-4 -translate-y-1/2 text-primary/60 transition-colors duration-300 group-focus-within:text-primary"
-                    />
+            <p className="mt-5 max-w-[420px] font-sans text-sm leading-[1.7] text-muted sm:text-base lg:text-[17px]">
+              Enter your order number and billing email to check your latest
+              shipment status.
+            </p>
 
-                    <input
-                      id="billing-email"
-                      type="email"
-                      required
-                      autoComplete="email"
-                      value={email}
-                      onChange={(event) => setEmail(event.target.value)}
-                      placeholder="Email used at checkout"
-                      className="h-12 w-full rounded-xl border border-primary/15 bg-surface/70 pr-4 pl-12 font-sans text-sm font-medium text-primary outline-none transition-all duration-300 placeholder:text-muted/80 hover:border-primary/30 focus:border-primary focus:bg-white focus:ring-3 focus:ring-primary/5 sm:h-13"
-                    />
-                  </div>
-                </div>
+            {/* ==========================================
+                TRACKING FORM
+            ========================================== */}
 
-                {/* Submit Button */}
-                <button
-                  type="submit"
-                  disabled={phase === "loading"}
-                  className="btn-primary mt-2 w-full"
+            <form
+              onSubmit={handleSubmit}
+              className="mt-8 space-y-5 sm:mt-10 sm:space-y-6"
+            >
+              {/* Order Number */}
+
+              <div>
+                <label
+                  htmlFor="order-number"
+                  className="mb-2.5 block font-heading text-[13px] font-semibold tracking-[-0.015em] text-primary sm:text-sm"
                 >
-                  {phase === "loading" ? (
-                    <>
-                      <span
-                        aria-hidden="true"
-                        className="size-4 animate-spin rounded-full border-2 border-white/30 border-t-white motion-reduce:animate-none"
-                      />
-                      Locating Order...
-                    </>
-                  ) : (
-                    "Track Shipment"
-                  )}
-                </button>
+                  Order Number
+                </label>
 
-                {/* Error Message */}
-                {phase === "missing" && (
-                  <p
-                    role="alert"
-                    className="rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-xs leading-relaxed text-red-600"
-                  >
-                    No matching demo order found. Please check your order
-                    details.
-                  </p>
+                <div className="group relative">
+                  {/* Input Icon */}
+
+                  <span className="pointer-events-none absolute top-1/2 left-2 z-10 flex size-9 -translate-y-1/2 items-center justify-center rounded-full border border-black/[0.055] bg-white text-muted shadow-[0_2px_6px_rgba(0,0,0,0.035)] transition-colors duration-300 group-focus-within:bg-primary group-focus-within:text-white sm:size-10">
+                    <Package size={19} strokeWidth={1.5} aria-hidden="true" />
+                  </span>
+
+                  <input
+                    id="order-number"
+                    type="text"
+                    required
+                    autoComplete="off"
+                    disabled={phase === "loading"}
+                    value={orderNumber}
+                    onChange={(event) => {
+                      setOrderNumber(event.target.value);
+
+                      if (phase !== "idle") {
+                        setPhase("idle");
+                        setOrder(null);
+                      }
+                    }}
+                    placeholder="Enter your order number"
+                    className="h-[54px] w-full rounded-full border border-black/10 bg-[#f4f4f4] pr-5 pl-[56px] font-sans text-base text-primary outline-none transition-all duration-300 placeholder:text-sm placeholder:text-muted/80 hover:border-black/20 focus:border-primary/50 focus:bg-white focus:ring-4 focus:ring-black/[0.035] sm:h-[60px] sm:pl-[62px] sm:text-[15px]"
+                  />
+                </div>
+              </div>
+
+              {/* Billing Email */}
+
+              <div>
+                <label
+                  htmlFor="billing-email"
+                  className="mb-2.5 block font-heading text-[13px] font-semibold tracking-[-0.015em] text-primary sm:text-sm"
+                >
+                  Billing Email
+                </label>
+
+                <div className="group relative">
+                  {/* Input Icon */}
+
+                  <span className="pointer-events-none absolute top-1/2 left-2 z-10 flex size-9 -translate-y-1/2 items-center justify-center rounded-full border border-black/[0.055] bg-white text-muted shadow-[0_2px_6px_rgba(0,0,0,0.035)] transition-colors duration-300 group-focus-within:bg-primary group-focus-within:text-white sm:size-10">
+                    <Mail size={19} strokeWidth={1.5} aria-hidden="true" />
+                  </span>
+
+                  <input
+                    id="billing-email"
+                    type="email"
+                    required
+                    autoComplete="email"
+                    disabled={phase === "loading"}
+                    value={email}
+                    onChange={(event) => {
+                      setEmail(event.target.value);
+
+                      if (phase !== "idle") {
+                        setPhase("idle");
+                        setOrder(null);
+                      }
+                    }}
+                    placeholder="Email used at checkout"
+                    className="h-[54px] w-full rounded-full border border-black/10 bg-[#f4f4f4] pr-5 pl-[56px] font-sans text-base text-primary outline-none transition-all duration-300 placeholder:text-sm placeholder:text-muted/80 hover:border-black/20 focus:border-primary/50 focus:bg-white focus:ring-4 focus:ring-black/[0.035] sm:h-[60px] sm:pl-[62px] sm:text-[15px]"
+                  />
+                </div>
+              </div>
+
+              {/* ==========================================
+                  SUBMIT BUTTON
+              ========================================== */}
+
+              <button
+                type="submit"
+                disabled={phase === "loading"}
+                aria-busy={phase === "loading"}
+                className="btn-primary group h-[54px]! w-full gap-3! sm:h-[58px]!"
+              >
+                {phase === "loading" ? (
+                  <>
+                    <LoaderCircle
+                      size={19}
+                      strokeWidth={1.7}
+                      aria-hidden="true"
+                      className="motion-safe:animate-spin"
+                    />
+                    Locating Order...
+                  </>
+                ) : (
+                  <>
+                    <Search size={18} strokeWidth={1.7} aria-hidden="true" />
+                    Track Shipment
+                    <ArrowRight
+                      size={18}
+                      strokeWidth={1.6}
+                      aria-hidden="true"
+                      className="transition-transform duration-300 motion-safe:group-hover:translate-x-1"
+                    />
+                  </>
                 )}
+              </button>
 
-                {/* Privacy Note */}
-                <div className="flex items-center justify-center gap-2 border-t border-primary/10 pt-4">
-                  <LockKeyhole
-                    size={14}
-                    strokeWidth={1.7}
+              {/* Error Message */}
+
+              {phase === "missing" && (
+                <div
+                  role="alert"
+                  className="flex items-start gap-3 rounded-[18px] border border-red-200 bg-red-50/70 px-4 py-3.5"
+                >
+                  <CircleAlert
+                    size={18}
+                    strokeWidth={1.6}
                     aria-hidden="true"
-                    className="shrink-0 text-primary/70"
+                    className="mt-0.5 shrink-0 text-red-600"
                   />
 
-                  <p className="text-center text-xs leading-relaxed text-muted">
-                    Your details are not stored by this demo.
+                  <p className="font-sans text-[13px] leading-relaxed text-red-700">
+                    No matching demo order found. Please check your order number
+                    and billing email.
                   </p>
                 </div>
-              </form>
-            </div>
+              )}
+            </form>
           </div>
 
-          {/* Tracking Phone */}
-          <div className="relative isolate flex min-w-0 items-center justify-center py-3 lg:py-4">
-            {/* Soft Champagne Gradient */}
-            <div
-              aria-hidden="true"
-              className="pointer-events-none absolute -inset-6 -z-10 bg-[radial-gradient(ellipse_at_center,var(--color-secondary-light)_0%,var(--color-accent)_38%,transparent_72%)] opacity-50"
-            />
+          {/* RIGHT — TRACKING PHONE */}
 
-            {/* Ground Shadow */}
-            <div
-              aria-hidden="true"
-              className="pointer-events-none absolute bottom-2 left-1/2 -z-10 h-7 w-[65%] -translate-x-1/2 rounded-full bg-primary/15 blur-2xl"
+          <div
+            id="tracking-results"
+            className="tracking-reveal-delayed relative min-w-0 scroll-mt-28 py-4 lg:py-6"
+          >
+            <TrackingCard
+              phase={phase}
+              order={order}
+              currentStep={currentStep}
+              progress={progress}
             />
-
-            {/* Phone Preview */}
-            <div className="relative max-w-full ">
-              <TrackingPhone
-                phase={phase}
-                order={order}
-                currentStep={currentStep}
-                progress={progress}
-              />
-            </div>
           </div>
         </div>
       </section>
+
+      {/* ==========================================
+          TRACKING ANIMATIONS
+      ========================================== */}
+
+      <style jsx global>{`
+        @media (prefers-reduced-motion: no-preference) {
+          .tracking-reveal {
+            animation: tracking-reveal 0.85s cubic-bezier(0.22, 1, 0.36, 1) both;
+          }
+
+          .tracking-reveal-delayed {
+            animation: tracking-reveal 1s cubic-bezier(0.22, 1, 0.36, 1) 0.15s
+              both;
+          }
+
+          .tracking-crystal {
+            animation: tracking-crystal-float 8s ease-in-out infinite;
+          }
+
+          .tracking-crystal-alt {
+            animation: tracking-crystal-float-alt 7s ease-in-out infinite;
+          }
+
+          @keyframes tracking-reveal {
+            from {
+              opacity: 0;
+              transform: translate3d(0, 24px, 0);
+            }
+
+            to {
+              opacity: 1;
+              transform: translate3d(0, 0, 0);
+            }
+          }
+
+          @keyframes tracking-crystal-float {
+            0%,
+            100% {
+              transform: translate3d(0, 0, 0);
+            }
+
+            50% {
+              transform: translate3d(5px, -12px, 0);
+            }
+          }
+
+          @keyframes tracking-crystal-float-alt {
+            0%,
+            100% {
+              transform: translate3d(0, 0, 0);
+            }
+
+            50% {
+              transform: translate3d(-5px, 10px, 0);
+            }
+          }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+          #tracking-results svg g:has(> animateMotion) {
+            display: none;
+          }
+        }
+      `}</style>
     </main>
   );
 }

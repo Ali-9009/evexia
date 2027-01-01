@@ -1,6 +1,7 @@
 "use client";
 
-import { Truck, Check } from "lucide-react";
+import { Truck, Check, PackageCheck } from "lucide-react";
+
 import { CART_SETTINGS, formatCartMoney, useCart } from "@/context/CartContext";
 
 export default function FreeShippingProgress({
@@ -11,118 +12,164 @@ export default function FreeShippingProgress({
   const { remaining, freeShippingProgress, qualifiesForFreeShipping } =
     useCart();
 
-  const progress = Math.max(0, Math.min(100, freeShippingProgress));
+  const progress = qualifiesForFreeShipping
+    ? 100
+    : Math.max(0, Math.min(100, freeShippingProgress));
 
   return (
     <div
-      className={`relative overflow-hidden rounded-xl border transition-colors duration-500 ${
+      className={`relative isolate overflow-hidden rounded-[20px] border transition-colors duration-500 ${
         qualifiesForFreeShipping
-          ? "border-emerald-200 bg-linear-to-br from-white to-emerald-50"
-          : "border-secondary/25 bg-linear-to-br from-white via-accent-light to-accent"
-      } ${compact ? "p-3" : "p-5"}`}
+          ? "border-primary/15 bg-[#f3f3f3]"
+          : "border-black/[0.075] bg-[#f7f7f7]"
+      } ${compact ? "p-4" : "p-5 sm:p-6"}`}
     >
-      {/* Shipping Message */}
-      <div className="flex items-center gap-2.5">
-        <span
-          className={`flex size-9 shrink-0 items-center justify-center rounded-lg transition-all duration-300 ${
-            qualifiesForFreeShipping
-              ? "bg-emerald-100 text-emerald-700"
-              : "border border-secondary/20 bg-white text-primary"
-          }`}
-        >
-          {qualifiesForFreeShipping ? (
-            <Check size={20} strokeWidth={2} />
-          ) : (
-            <Truck size={21} strokeWidth={1.7} />
-          )}
-        </span>
+      {/* ==========================================
+          SILVER BACKGROUND
+      ========================================== */}
 
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 -z-10"
+        style={{
+          background: `
+            linear-gradient(
+              125deg,
+              #fafafa 0%,
+              #f5f5f5 50%,
+              #eeeeee 100%
+            )
+          `,
+        }}
+      />
+
+      {/* ==========================================
+          SHIPPING HEADER
+      ========================================== */}
+
+      <div className="flex items-center justify-between gap-3">
         <div className="min-w-0 flex-1" aria-live="polite">
           {qualifiesForFreeShipping ? (
-            <p className="font-heading text-sm font-bold text-emerald-700">
-              Free Shipping Unlocked!
-            </p>
+            <>
+              <h3 className="font-heading text-[15px] leading-tight font-semibold tracking-[-0.025em] text-primary sm:text-base">
+                Free Shipping Unlocked
+              </h3>
+
+              <p className="mt-1.5 font-sans text-xs leading-relaxed text-muted sm:text-[13px]">
+                Your order qualifies for free shipping.
+              </p>
+            </>
           ) : (
-            <p className="font-sans text-xs font-medium leading-relaxed text-primary sm:text-[13px]">
-              You're{" "}
-              <strong className="font-extrabold text-secondary-dark">
-                {formatCartMoney(remaining)}
-              </strong>{" "}
-              away from free shipping.
-            </p>
+            <>
+              <h3 className="font-heading text-[15px] leading-tight font-semibold tracking-[-0.025em] text-primary sm:text-base">
+                Free Shipping
+              </h3>
+
+              <p className="mt-1.5 font-sans text-xs leading-relaxed text-muted sm:text-[13px]">
+                Add{" "}
+                <strong className="font-semibold text-primary">
+                  {formatCartMoney(remaining)}
+                </strong>{" "}
+                more to unlock free shipping.
+              </p>
+            </>
           )}
         </div>
       </div>
 
-      {/* Progress Bar */}
-      <div className="mt-3">
+      {/* ==========================================
+          DELIVERY PROGRESS TRACKER
+      ========================================== */}
+
+      <div className="relative my-2">
         <div
           role="progressbar"
           aria-label="Free shipping progress"
           aria-valuenow={Math.round(progress)}
           aria-valuemin={0}
           aria-valuemax={100}
-          className="relative h-2 overflow-hidden rounded-full bg-primary/10"
+          className="relative flex h-8 items-center"
         >
-          <div
-            className={`relative h-full overflow-hidden rounded-full transition-[width,background-color] duration-700 ease-out motion-reduce:transition-none ${
-              qualifiesForFreeShipping
-                ? "bg-linear-to-r from-emerald-600 to-emerald-400"
-                : "bg-linear-to-r from-secondary-dark via-secondary-light to-secondary"
-            }`}
-            style={{ width: `${progress}%` }}
-          >
-            <span
-              aria-hidden="true"
-              className="shipping-shine absolute inset-y-0 w-12 bg-linear-to-r from-transparent via-white/50 to-transparent"
+          {/* Background Rail */}
+
+          <div className="absolute inset-x-0 h-[5px] overflow-hidden rounded-full bg-black/[0.09] shadow-[inset_0_1px_2px_rgba(0,0,0,0.05)]">
+            {/* Filled Rail */}
+
+            <div
+              className="h-full rounded-full bg-linear-to-r from-[#777777] via-[#353535] to-primary transition-[width] duration-[850ms] ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none"
+              style={{
+                width: `${progress}%`,
+              }}
             />
           </div>
-        </div>
 
-        {/* Threshold Details */}
-        <div className="mt-2 flex items-center justify-between gap-2">
-          <p className="text-[10px] leading-relaxed text-muted sm:text-[11px]">
-            Free shipping over{" "}
-            <strong className="font-bold text-primary">
-              {formatCartMoney(CART_SETTINGS.freeShippingThreshold)}
-            </strong>
-            {" · Before taxes"}
-          </p>
+          {/* Progress Milestones */}
+
+          {[25, 50, 75, 100].map((milestone) => (
+            <span
+              key={milestone}
+              aria-hidden="true"
+              className={`absolute top-1/2 size-2 -translate-x-1/2 -translate-y-1/2 rounded-full border border-white transition-colors duration-500 ${
+                progress >= milestone ? "bg-primary" : "bg-[#c9c9c9]"
+              }`}
+              style={{
+                left: `${milestone}%`,
+              }}
+            />
+          ))}
+
+          {/* ==========================================
+              MOVING DELIVERY INDICATOR
+          ========================================== */}
 
           <span
-            className={`shrink-0 text-[11px] font-bold tabular-nums ${
-              qualifiesForFreeShipping
-                ? "text-emerald-700"
-                : "text-secondary-dark"
-            }`}
+            aria-hidden="true"
+            className="absolute top-1/2 z-10 flex size-8 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full border-[3px] border-[#f5f5f5] bg-linear-to-br from-[#454545] via-primary to-primary-dark text-white shadow-[0_3px_8px_rgba(0,0,0,0.16)] transition-[left] duration-[850ms] ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none"
+            style={{
+              left: `${progress}%`,
+            }}
           >
-            {Math.round(progress)}%
+            {/* Truck */}
+
+            <Truck
+              strokeWidth={1.65}
+              className={`absolute size-[15px] transition-all duration-500 motion-reduce:transition-none ${
+                qualifiesForFreeShipping
+                  ? "scale-50 opacity-0"
+                  : "scale-100 opacity-100"
+              }`}
+            />
+
+            {/* Completed Check */}
+
+            <Check
+              strokeWidth={2.3}
+              className={`absolute size-[16px] transition-all duration-500 motion-reduce:transition-none ${
+                qualifiesForFreeShipping
+                  ? "scale-100 opacity-100"
+                  : "scale-50 opacity-0"
+              }`}
+            />
           </span>
         </div>
       </div>
 
-      <style jsx>{`
-        .shipping-shine {
-          animation: shipping-shine 3s ease-in-out infinite;
-        }
+      {/* ==========================================
+          SHIPPING THRESHOLD
+      ========================================== */}
 
-        @keyframes shipping-shine {
-          0% {
-            left: -50px;
-          }
+      <div className="flex items-center justify-between gap-3">
+        <span className="font-sans text-[11px] text-muted sm:text-xs">
+          Before taxes
+        </span>
 
-          60%,
-          100% {
-            left: 100%;
-          }
-        }
-
-        @media (prefers-reduced-motion: reduce) {
-          .shipping-shine {
-            display: none;
-          }
-        }
-      `}</style>
+        <span className="font-sans text-[11px] text-muted sm:text-xs">
+          Free shipping at{" "}
+          <strong className="font-heading font-semibold text-primary">
+            {formatCartMoney(CART_SETTINGS.freeShippingThreshold)}
+          </strong>
+        </span>
+      </div>
     </div>
   );
 }

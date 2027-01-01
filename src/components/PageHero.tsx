@@ -1,13 +1,90 @@
 import Image from "next/image";
 import Link from "next/link";
+import { ChevronRight } from "lucide-react";
 
-const particles = Array.from({ length: 48 }, (_, index) => ({
-  id: index,
-  left: (index * 37.7) % 100,
-  size: 3 + (index % 5),
-  duration: 6 + (index % 7),
-  delay: -((index * 2.3) % 13),
-}));
+/* ==========================================
+   DECORATIVE CONTOUR LINES
+========================================== */
+
+function ContourLines({ className = "" }: { className?: string }) {
+  return (
+    <svg
+      viewBox="0 0 560 350"
+      fill="none"
+      aria-hidden="true"
+      className={`pointer-events-none ${className}`}
+    >
+      {Array.from({ length: 16 }, (_, index) => (
+        <path
+          key={index}
+          d={`
+            M -60 ${35 + index * 12}
+            C
+              85 ${-65 + index * 15},
+              150 ${270 + index * 8},
+              295 ${155 + index * 11}
+            S
+              465 ${65 + index * 14},
+              620 ${220 + index * 10}
+          `}
+          stroke="currentColor"
+          strokeWidth="0.7"
+          strokeOpacity={0.15 + index * 0.025}
+          strokeLinecap="round"
+        />
+      ))}
+    </svg>
+  );
+}
+
+/* ==========================================
+   FLOATING CRYSTAL
+========================================== */
+
+function HeroCrystal({
+  className,
+  sizes,
+  duration = 8,
+  delay = 0,
+  rotation = 0,
+}: {
+  className: string;
+  sizes: string;
+  duration?: number;
+  delay?: number;
+  rotation?: number;
+}) {
+  return (
+    <div
+      aria-hidden="true"
+      className={`pointer-events-none absolute aspect-square select-none ${className}`}
+    >
+      <div
+        className="evexia-hero-crystal relative size-full"
+        style={{
+          animationDuration: `${duration}s`,
+          animationDelay: `${delay}s`,
+        }}
+      >
+        <Image
+          src="/assets-v/crystal.png"
+          alt=""
+          fill
+          sizes={sizes}
+          draggable={false}
+          className="object-contain"
+          style={{
+            transform: `rotate(${rotation}deg)`,
+          }}
+        />
+      </div>
+    </div>
+  );
+}
+
+/* ==========================================
+   PAGE HERO
+========================================== */
 
 export default function PageHero({
   title,
@@ -23,197 +100,338 @@ export default function PageHero({
   isPolicy?: boolean;
 }) {
   return (
-    <header className="relative isolate w-full overflow-hidden border-b border-secondary/40 bg-linear-to-br from-primary-dark via-primary to-primary-light">
-      {/* Animated Gradient */}
+    <header className="relative isolate w-full overflow-hidden bg-[#f5f5f5]">
+      {/* ==========================================
+          PEARL SILVER BACKGROUND
+      ========================================== */}
+
       <div
         aria-hidden="true"
-        className="page-hero-gradient pointer-events-none absolute -inset-[30%] -z-20"
+        className="pointer-events-none absolute inset-0 -z-30"
+        style={{
+          background: `
+            radial-gradient(
+              ellipse 55% 100% at 50% 45%,
+              #ffffff 0%,
+              rgba(255,255,255,0.65) 45%,
+              transparent 100%
+            ),
+            linear-gradient(
+              120deg,
+              #eeeeee 0%,
+              #f7f7f7 30%,
+              #fafafa 50%,
+              #f5f5f5 75%,
+              #eeeeee 100%
+            )
+          `,
+        }}
       />
 
-      {/* Golden Ambient Glow */}
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(ellipse_at_85%_100%,var(--color-secondary)_0%,transparent_55%)] opacity-[0.12]"
-      />
+      {/* ==========================================
+          SCIENTIFIC CONTOUR LINES
+      ========================================== */}
 
-      {/* Glowing Golden Particles */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 -z-10 overflow-hidden"
+        className="pointer-events-none absolute inset-0 -z-20 overflow-hidden"
       >
-        {particles.map((particle) => (
-          <span
-            key={particle.id}
-            className="page-hero-particle absolute -top-3 rounded-full bg-secondary-light"
-            style={{
-              left: `${particle.left}%`,
-              width: particle.size,
-              height: particle.size,
-              animationDuration: `${particle.duration}s`,
-              animationDelay: `${particle.delay}s`,
-            }}
-          />
-        ))}
+        {/* Left Contours */}
+
+        <div
+          className="absolute top-[35%] -left-[12%] w-[55%] -rotate-12 text-[#909090] opacity-20 sm:-left-[8%] sm:w-[47%] lg:w-[40%]"
+          style={{
+            maskImage: "linear-gradient(to right, black 25%, transparent 100%)",
+          }}
+        >
+          <ContourLines className="h-auto w-full" />
+        </div>
+
+        {/* Right Contours */}
+
+        <div
+          className="absolute top-[22%] -right-[12%] w-[55%] rotate-12 text-[#909090] opacity-20 sm:-right-[8%] sm:w-[47%] lg:w-[40%]"
+          style={{
+            maskImage: "linear-gradient(to left, black 25%, transparent 100%)",
+          }}
+        >
+          <ContourLines className="h-auto w-full -scale-x-100" />
+        </div>
       </div>
 
-      {/* Brand Icon Overlay */}
+      {/* ==========================================
+          LEFT CRYSTAL COMPOSITION
+      ========================================== */}
+
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute top-1/2 -right-16 -z-10 aspect-square w-[240px] -translate-y-1/2 -rotate-12 opacity-[0.07] sm:right-0 sm:w-[320px] lg:right-[6%] lg:w-[420px] lg:opacity-[0.10]"
+        className="pointer-events-none absolute inset-0 -z-10"
       >
-        <Image
-          src="/assets-e/logo-overlay.png"
-          alt=""
-          fill
-          sizes="(max-width: 640px) 240px, 420px"
-          className="object-contain brightness-0 invert"
+        {/* Large Cropped Crystal */}
+
+        <HeroCrystal
+          className="bottom-[-12%] left-[-18%] w-[36%] max-w-[340px] opacity-65 sm:bottom-[-22%] sm:left-[-10%] sm:w-[29%] lg:bottom-[-35%] lg:left-[-5%] lg:w-[24%] lg:opacity-85 2xl:left-[1%]"
+          sizes="(max-width: 640px) 150px, 340px"
+          duration={9}
+          delay={-2}
+          rotation={-25}
+        />
+
+        {/* Medium Floating Crystal */}
+
+        <HeroCrystal
+          className="top-[36%] left-[4%] w-[7%] max-w-[76px] opacity-65 sm:left-[12%] sm:w-[6%] lg:top-[33%] lg:left-[17%] lg:opacity-85"
+          sizes="76px"
+          duration={7}
+          delay={-3}
+          rotation={35}
+        />
+
+        {/* Small Crystal */}
+
+        <HeroCrystal
+          className="bottom-[20%] left-[18%] hidden w-[2.4%] max-w-[32px] opacity-70 sm:block lg:left-[24%]"
+          sizes="32px"
+          duration={6}
+          delay={-1}
+          rotation={65}
+        />
+
+        {/* Tiny Crystal */}
+
+        <HeroCrystal
+          className="top-[48%] left-[25%] hidden w-[1.1%] max-w-[17px] opacity-60 lg:block"
+          sizes="17px"
+          duration={5}
+          delay={-2}
         />
       </div>
 
-      {/* Page Content */}
+      {/* ==========================================
+          RIGHT CRYSTAL COMPOSITION
+      ========================================== */}
+
       <div
-        className={`relative z-10 mx-auto w-full py-9 sm:py-11 lg:py-14 ${
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 -z-10"
+      >
+        {/* Large Cropped Crystal */}
+
+        <HeroCrystal
+          className="top-[24%] -right-[18%] w-[34%] max-w-[325px] opacity-60 sm:top-[18%] sm:-right-[9%] sm:w-[28%] lg:top-[13%] lg:-right-[5%] lg:w-[22%] lg:opacity-80 2xl:right-[1%]"
+          sizes="(max-width: 640px) 145px, 325px"
+          duration={10}
+          delay={-4}
+          rotation={45}
+        />
+
+        {/* Medium Crystal */}
+
+        <HeroCrystal
+          className="right-[9%] bottom-[8%] w-[8%] max-w-[90px] opacity-75 sm:right-[16%] sm:w-[7%] lg:right-[18%] lg:bottom-[6%]"
+          sizes="90px"
+          duration={7.5}
+          delay={-2.5}
+          rotation={-35}
+        />
+
+        {/* Small Crystal */}
+
+        <HeroCrystal
+          className="top-[38%] right-[17%] hidden w-[2.8%] max-w-[38px] opacity-75 sm:block lg:right-[23%]"
+          sizes="38px"
+          duration={6}
+          delay={-1.5}
+          rotation={90}
+        />
+
+        {/* Tiny Crystal */}
+
+        <HeroCrystal
+          className="right-[26%] bottom-[23%] hidden w-[1.3%] max-w-[20px] opacity-60 lg:block"
+          sizes="20px"
+          duration={5.5}
+          delay={-3}
+        />
+      </div>
+
+      {/* ==========================================
+          CENTER CONTENT PROTECTION
+      ========================================== */}
+
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 -z-[5]"
+        style={{
+          background: `
+            radial-gradient(
+              ellipse 44% 75% at 50% 58%,
+              rgba(255,255,255,0.85) 0%,
+              rgba(255,255,255,0.5) 55%,
+              transparent 100%
+            )
+          `,
+        }}
+      />
+
+      {/* ==========================================
+          PAGE CONTENT
+      ========================================== */}
+
+      <div
+        className={`relative z-10 mx-auto flex w-full flex-col items-center px-5 text-center sm:px-8 lg:px-10 ${
           isPolicy
-            ? "max-w-[76rem] px-4 sm:px-6 lg:px-8"
-            : "max-w-7xl px-5 sm:px-6 lg:px-0"
+            ? "max-w-[76rem] pt-28 pb-10 sm:pt-32 sm:pb-12 lg:pt-36 lg:pb-14"
+            : "max-w-7xl pt-28 pb-12 sm:pt-32 sm:pb-14 lg:pt-40 lg:pb-20"
         }`}
       >
+        {/* ==========================================
+            BREADCRUMB
+        ========================================== */}
+
         {breadcrumb && (
           <nav
             aria-label="Breadcrumb"
-            className="mb-4 flex items-center gap-2 font-sans text-xs font-medium text-white/70 sm:text-sm"
+            className="evexia-page-breadcrumb mb-5 flex max-w-full items-center justify-center gap-3 sm:mb-6"
           >
-            <Link
-              href="/"
-              className="transition-colors duration-300 hover:text-secondary-light"
-            >
-              Home
-            </Link>
-
-            <span aria-hidden="true" className="text-secondary">
-              /
-            </span>
+            {/* Left Silver Line */}
 
             <span
-              aria-current="page"
-              className="font-semibold text-secondary-light"
-            >
-              {breadcrumb}
-            </span>
+              aria-hidden="true"
+              className="h-px w-7 shrink-0 bg-linear-to-r from-transparent to-black/25 sm:w-11"
+            />
+
+            {/* Breadcrumb Links */}
+
+            <div className="flex min-w-0 items-center justify-center gap-2 sm:gap-3">
+              <Link
+                href="/"
+                className="shrink-0 font-heading text-[10px] font-medium tracking-[0.12em] text-muted uppercase transition-colors duration-300 hover:text-primary sm:text-[11px]"
+              >
+                Home
+              </Link>
+
+              <ChevronRight
+                aria-hidden="true"
+                strokeWidth={1.5}
+                className="size-3 shrink-0 text-black/40 sm:size-3.5"
+              />
+
+              <span
+                aria-current="page"
+                className="truncate font-heading text-[10px] font-semibold tracking-[0.12em] text-primary uppercase sm:text-[11px]"
+              >
+                {breadcrumb}
+              </span>
+            </div>
+
+            {/* Right Silver Line */}
+
+            <span
+              aria-hidden="true"
+              className="h-px w-7 shrink-0 bg-linear-to-l from-transparent to-black/25 sm:w-11"
+            />
           </nav>
         )}
 
-        {/* Heading */}
-        <h1 className="max-w-[850px] font-heading text-[clamp(2rem,4vw,3.5rem)] font-bold leading-[1.1] tracking-[-0.04em] text-white">
-          {title}{" "}
+        {/* ==========================================
+            MAIN PAGE HEADING
+        ========================================== */}
+
+        <h1
+          className={`evexia-page-heading max-w-[900px] font-heading leading-[1.1] font-medium tracking-[0.015em] text-balance text-primary uppercase [overflow-wrap:anywhere] ${
+            isPolicy
+              ? "text-[clamp(1.75rem,4vw,3.25rem)]"
+              : "text-[clamp(2rem,4.5vw,4rem)]"
+          }`}
+        >
+          {title}
+
           {highlight && (
-            <span className="bg-linear-to-r from-secondary-light via-secondary to-secondary-light bg-clip-text text-transparent">
-              {highlight}
-            </span>
+            <>
+              {" "}
+              <span className="bg-linear-to-br from-[#909090] via-[#606060] to-[#333333] bg-clip-text text-transparent">
+                {highlight}
+              </span>
+            </>
           )}
         </h1>
 
-        {/* Description */}
+        {/* ==========================================
+            DESCRIPTION
+        ========================================== */}
+
         {description && (
-          <p className="mt-3 max-w-xl font-sans text-sm leading-relaxed text-white/80 sm:text-base lg:text-lg">
+          <p className="evexia-page-description mt-4 max-w-[580px] font-sans text-sm leading-[1.65] font-normal text-pretty text-muted sm:text-base lg:mt-5 lg:text-[17px]">
             {description}
           </p>
         )}
       </div>
 
+      {/* ==========================================
+          BOTTOM SILVER EDGE
+      ========================================== */}
+
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-x-0 bottom-0 h-px bg-linear-to-r from-transparent via-black/10 to-transparent"
+      />
+
+      {/* ==========================================
+          ANIMATIONS
+      ========================================== */}
+
       <style>{`
-  /* Animated Background Gradient */
+        @media (prefers-reduced-motion: no-preference) {
+          .evexia-hero-crystal {
+            animation-name: evexia-crystal-drift;
+            animation-timing-function: ease-in-out;
+            animation-iteration-count: infinite;
+          }
 
-  .page-hero-gradient {
-    background:
-      radial-gradient(
-        ellipse at 75% 40%,
-        var(--color-primary-light) 0%,
-        transparent 55%
-      ),
-      radial-gradient(
-        ellipse at 15% 80%,
-        var(--color-primary) 0%,
-        transparent 60%
-      );
+          .evexia-page-breadcrumb {
+            animation: evexia-page-reveal
+              0.75s cubic-bezier(0.22, 1, 0.36, 1) both;
+          }
 
-    opacity: 0.65;
-    animation: page-hero-gradient-flow 12s ease-in-out infinite alternate;
-  }
+          .evexia-page-heading {
+            animation: evexia-page-reveal
+              0.9s cubic-bezier(0.22, 1, 0.36, 1) 0.1s both;
+          }
 
-  @keyframes page-hero-gradient-flow {
-    0% {
-      transform: translate3d(-5%, -3%, 0);
-      opacity: 0.45;
-    }
+          .evexia-page-description {
+            animation: evexia-page-reveal
+              0.9s cubic-bezier(0.22, 1, 0.36, 1) 0.2s both;
+          }
 
-    100% {
-      transform: translate3d(5%, 3%, 0);
-      opacity: 0.85;
-    }
-  }
+          @keyframes evexia-page-reveal {
+            from {
+              opacity: 0;
+              transform: translate3d(0, 18px, 0);
+            }
 
-  /* Golden Glowing Particles */
+            to {
+              opacity: 1;
+              transform: translate3d(0, 0, 0);
+            }
+          }
 
-  .page-hero-particle {
-    opacity: 0;
+          @keyframes evexia-crystal-drift {
+            0%,
+            100% {
+              transform: translate3d(0, 0, 0);
+            }
 
-    background: var(--color-secondary-light);
+            35% {
+              transform: translate3d(3px, -7px, 0);
+            }
 
-    box-shadow:
-      0 0 5px var(--color-secondary-light),
-      0 0 12px var(--color-secondary),
-      0 0 20px var(--color-secondary);
-
-    animation-name: page-hero-particle-fall;
-    animation-timing-function: linear;
-    animation-iteration-count: infinite;
-  }
-
-  @keyframes page-hero-particle-fall {
-    0% {
-      transform: translate3d(-20px, -15px, 0) scale(0.6);
-      opacity: 0;
-    }
-
-    15% {
-      opacity: 0.8;
-    }
-
-    50% {
-      opacity: 1;
-    }
-
-    85% {
-      opacity: 0.7;
-    }
-
-    100% {
-      transform: translate3d(65px, 450px, 0) scale(0.8);
-      opacity: 0;
-    }
-  }
-
-  /* Mobile Optimization */
-
-  @media (max-width: 640px) {
-    .page-hero-particle:nth-child(n + 25) {
-      display: none;
-    }
-  }
-
-  /* Reduced Motion */
-
-  @media (prefers-reduced-motion: reduce) {
-    .page-hero-gradient {
-      animation: none;
-    }
-
-    .page-hero-particle {
-      display: none;
-    }
-  }
-`}</style>
+            65% {
+              transform: translate3d(-3px, -12px, 0);
+            }
+          }
+        }
+      `}</style>
     </header>
   );
 }

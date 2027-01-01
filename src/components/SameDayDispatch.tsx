@@ -951,29 +951,12 @@ export default function ProductVerification() {
                         />
                       </span>
                     </div>
-
-                    {/* Step Number */}
-
-                    <span
-                      aria-hidden="true"
-                      className="font-heading text-[28px] leading-none font-light tracking-[-0.055em] text-black/[0.13] transition-colors duration-500 group-hover:text-black/25 sm:text-[38px] lg:text-[44px]"
-                    >
-                      {step.number}
-                    </span>
                   </div>
 
                   {/* Card Information */}
 
-                  <div className="mt-5 sm:mt-6 lg:mt-7">
-                    <span className="flex items-center gap-2 font-heading text-[9px] leading-none font-medium tracking-[0.17em] text-muted uppercase sm:text-[10px]">
-                      Step {step.number}
-                      <span
-                        aria-hidden="true"
-                        className="h-px w-6 bg-black/15 transition-[width] duration-500 group-hover:w-10"
-                      />
-                    </span>
-
-                    <h3 className="mt-2 font-heading text-[15px] leading-[1.25] font-semibold tracking-[-0.025em] text-primary sm:mt-2.5 sm:text-xl lg:text-[21px] xl:text-[24px]">
+                  <div className="mt-4">
+                    <h3 className="font-heading text-[15px] leading-[1.25] font-semibold tracking-[-0.025em] text-primary sm:text-xl lg:text-[21px] xl:text-[24px]">
                       {step.title}
                     </h3>
 

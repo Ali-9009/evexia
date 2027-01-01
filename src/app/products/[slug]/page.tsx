@@ -1,6 +1,7 @@
 import { notFound } from "next/navigation";
 import { products } from "@/data/products";
 import ProductDetails from "@/components/ProductDetails";
+import type { Metadata, ResolvingMetadata } from "next";
 
 export function generateStaticParams() {
   return products
@@ -10,30 +11,91 @@ export function generateStaticParams() {
     }));
 }
 
-export async function generateMetadata({
-  params,
-}: {
-  params: Promise<{ slug: string }>;
-}) {
+export async function generateMetadata(
+  {
+    params,
+  }: {
+    params: Promise<{ slug: string }>;
+  },
+  parent: ResolvingMetadata
+): Promise<Metadata> {
   const { slug } = await params;
 
   const product = products.find(
     (item) => item.slug === slug && item.active !== false
   );
 
+  // Product Not Found
   if (!product) {
     return {
-      title: "Product Not Found | Elightened Amino Research",
+      title: "Product Not Found",
       description:
-        "The requested research peptide is currently unavailable. Explore our collection of laboratory research compounds.",
+        "This product is currently unavailable. Explore our research peptide collection.",
+      robots: {
+        index: false,
+        follow: true,
+      },
     };
   }
 
+  // Inherit Global Metadata
+  const inherited = await parent;
+
+  const brand = inherited.applicationName || "";
+  const productUrl = `/products/${product.slug}`;
+
+  // Dynamic SEO Content
+  const title = `${product.name} Research Peptide`;
+
+  const description =
+    product.description?.trim() ||
+    `Explore ${product.name} from ${brand}. View available strengths, product specifications, and laboratory testing documentation. For research use only.`;
+
+  const socialTitle = brand ? `${title} | ${brand}` : title;
+
+  const images = product.image
+    ? [
+        {
+          url: product.image,
+          alt: socialTitle,
+        },
+      ]
+    : inherited.openGraph?.images || [];
+
   return {
-    title: `${product.name} | Elightened Amino Research`,
-    description:
-      product.description ||
-      `Explore ${product.name} from Elightened Amino Research. View product specifications, available vial strengths, and laboratory documentation. For research use only.`,
+    // SEO
+    title,
+    description,
+
+    // Canonical URL
+    alternates: {
+      canonical: productUrl,
+    },
+
+    // Search Engine Indexing
+    robots: {
+      index: true,
+      follow: true,
+    },
+
+    // Open Graph — Facebook, WhatsApp, LinkedIn
+    openGraph: {
+      title: socialTitle,
+      description,
+      url: productUrl,
+      siteName: brand,
+      locale: "en_US",
+      type: "website",
+      images,
+    },
+
+    // Twitter / X
+    twitter: {
+      card: images.length ? "summary_large_image" : "summary",
+      title: socialTitle,
+      description,
+      images,
+    },
   };
 }
 
