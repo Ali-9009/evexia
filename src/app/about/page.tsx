@@ -2,359 +2,336 @@ import Image from "next/image";
 import Link from "next/link";
 import {
   ArrowUpRight,
-  Target,
-  Microscope,
-  FlaskConical,
   FileCheck2,
+  FlaskConical,
+  Microscope,
   ShieldCheck,
+  Target,
+  ScanLine,
+  Hash,
 } from "lucide-react";
+
+const silver =
+  "linear-gradient(180deg,#fff 0%,#fafafa 15%,#f4f4f4 50%,#fafafa 85%,#fff 100%)";
 
 const purpose = [
   {
-    icon: Target,
     title: "Our Mission",
-    description:
-      "Make research compounds and relevant documentation accessible to the scientific community.",
+    icon: Target,
+    text: "Provide researchers with high-quality peptides, clear product information, and accessible laboratory documentation.",
   },
   {
-    icon: Microscope,
     title: "Our Vision",
-    description:
-      "Support responsible scientific exploration through clarity and consistency.",
+    icon: Microscope,
+    text: "Build a research community where quality, transparency, and scientific integrity guide every discovery.",
   },
 ];
 
 const values = [
   {
     icon: FlaskConical,
-    title: "Scientific Focus",
-    description: "Compounds intended for laboratory research.",
+    title: "Laboratory focus",
+    text: "Our compounds are intended exclusively for laboratory research and scientific investigation.",
   },
   {
     icon: FileCheck2,
-    title: "Transparency",
-    description: "Clear product information and research documentation.",
+    title: "Clear documentation",
+    text: "Product details and available lab reports help you compare what’s on the label with what was tested.",
   },
   {
     icon: ShieldCheck,
-    title: "Responsible Practices",
-    description: "Research use at the center of our approach.",
+    title: "Responsible use",
+    text: "We keep research-use restrictions visible. Our products are not for human or animal consumption.",
   },
 ];
 
-export default function AboutPage() {
+function Crystal({ className, sizes }: { className: string; sizes: string }) {
   return (
-    <main className="min-h-screen bg-white">
-      {/* About Hero */}
-      <section
-        aria-labelledby="about-heading"
-        className="px-4 pt-5 sm:px-6 lg:px-8 lg:pt-7"
-      >
-        <div className="relative isolate mx-auto w-full max-w-7xl overflow-hidden rounded-2xl border border-primary/10 bg-accent-light">
-          {/* Desktop Banner */}
-          <Image
-            src="/assets-e/about-banner-1.png"
-            alt=""
-            fill
-            priority
-            sizes="(min-width: 1024px) 1280px, 1px"
-            className="hidden object-cover object-center lg:block"
-          />
+    <span
+      aria-hidden="true"
+      className={`pointer-events-none absolute aspect-square select-none ${className}`}
+    >
+      <Image
+        src="/assets-v/crystal.png"
+        alt=""
+        fill
+        sizes={sizes}
+        className="object-contain"
+      />
+    </span>
+  );
+}
 
-          {/* Mobile Banner */}
-          <Image
-            src="/assets-e/about-banner-mobile-1.png"
-            alt=""
-            fill
-            priority
-            sizes="(max-width: 1023px) 100vw, 1px"
-            className="object-cover object-center lg:hidden"
-          />
+function AboutBanner() {
+  return (
+    <header className="mx-auto max-w-7xl px-3 pt-[max(108px,calc(var(--header-offset,84px)+24px))] lg:pt-[max(136px,calc(var(--header-offset,96px)+36px))] sm:px-6 lg:px-8">
+      <div className="relative isolate overflow-hidden rounded-[24px] border border-black/[0.07] bg-[#f3f3f3] sm:rounded-[32px]">
+        <Image
+          src="/assets-v/about-banner.png"
+          alt=""
+          priority
+          fill
+          sizes="(min-width: 1024px) 1216px, 1px"
+          className="hidden object-cover object-center grayscale lg:block"
+        />
+        <Image
+          src="/assets-v/about-banner-mobile.png"
+          alt=""
+          fill
+          priority
+          sizes="(max-width: 1023px) 100vw, 1px"
+          className="object-cover object-bottom grayscale lg:hidden"
+        />
 
-          {/* White Mobile Overlay */}
-          <div
-            aria-hidden="true"
-            className="pointer-events-none absolute inset-0 bg-linear-to-b from-white via-white/60 to-transparent lg:hidden"
-          />
-
-          {/* White Desktop Left Overlay */}
-          <div
-            aria-hidden="true"
-            className="pointer-events-none absolute inset-y-0 left-0 hidden w-[60%] bg-linear-to-r from-white via-white/70 to-transparent lg:block"
-          />
-
-          {/* Content */}
-          <div className="relative z-10 flex flex-col px-6 pt-8 pb-70 sm:px-10 lg:min-h-[360px] lg:max-w-[52%] lg:justify-center lg:px-12 lg:py-10 xl:min-h-[400px] xl:px-14">
-            <h1
-              id="about-heading"
-              data-aos="fade-up"
-              className="font-heading text-[clamp(2rem,3.5vw,3rem)] font-bold leading-[1.12] tracking-[-0.04em] text-primary"
-            >
-              Science Begins
-              <span className="block bg-linear-to-r from-secondary-dark via-secondary to-secondary-dark bg-clip-text text-transparent">
-                with Curiosity.
-              </span>
-            </h1>
-
-            <p
-              data-aos="fade-up"
-              data-aos-delay="100"
-              className="mt-4 max-w-[380px] text-sm leading-relaxed text-primary/85 sm:text-base"
-            >
-              Elightened supports scientific exploration through research
-              compounds and transparent product information.
-            </p>
-
-            <div data-aos="fade-up" data-aos-delay="200" className="mt-6">
-              <Link href="/shop" className="btn-primary group">
-                Explore Collection
-                <ArrowUpRight
-                  size={17}
-                  strokeWidth={1.7}
-                  className="transition-transform duration-300 motion-safe:group-hover:translate-x-0.5 motion-safe:group-hover:-translate-y-0.5"
-                />
-              </Link>
-            </div>
-          </div>
+        <div className="relative mx-auto flex max-w-xl flex-col items-center px-5 pt-9 pb-[clamp(260px,72vw,420px)] text-center sm:px-10 lg:mx-0 lg:min-h-[420px] lg:max-w-[57%] lg:items-start lg:justify-center lg:px-12 lg:py-14 lg:text-left xl:px-16">
+          <h1 className="font-heading text-[clamp(1.75rem,7.3vw,3.35rem)] leading-[1.1] font-medium tracking-[-0.035em] uppercase lg:text-[clamp(2.3rem,3.7vw,3.35rem)]">
+            Science begins
+            <br />
+            with curiosity.
+          </h1>
+          <p className="mt-4 max-w-[415px] text-sm leading-relaxed text-[#484848] sm:text-base lg:text-lg">
+            EVEXIA supplies research peptides and laboratory compounds for
+            scientific investigation.
+          </p>
+          <Link href="/shop" className="btn-primary mt-6">
+            Explore Collection
+            <ArrowUpRight size={17} strokeWidth={1.6} aria-hidden="true" />
+          </Link>
         </div>
-      </section>
+      </div>
+    </header>
+  );
+}
 
-      {/* Brand Philosophy */}
-      <section
-        aria-labelledby="our-purpose-heading"
-        className="px-4 py-8 sm:px-6 lg:px-8 lg:py-10"
-      >
-        <div className="mx-auto grid max-w-7xl items-stretch gap-4 lg:grid-cols-[1.05fr_1fr_1fr]">
-          {/* Introduction */}
-          <div
-            data-aos="fade-up"
-            className="flex flex-col justify-center py-3 lg:pr-6"
-          >
-            <h2
-              id="our-purpose-heading"
-              className="font-heading text-2xl font-bold leading-tight tracking-[-0.035em] text-primary sm:text-[28px] lg:text-[32px]"
-            >
-              A Purpose Beyond Products.
-            </h2>
+function OurPurpose() {
+  return (
+    <section
+      aria-label="Our mission and vision"
+      className="relative mx-auto max-w-7xl px-4 pt-10 sm:px-6 sm:pt-12 lg:px-8 lg:pt-16"
+    >
+      <div className="relative isolate overflow-hidden rounded-[26px] border border-black/[0.065] bg-[#f7f7f7] sm:rounded-[32px]">
+        {/* Silver Surface */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 -z-20"
+          style={{
+            background: `
+              linear-gradient(
+                115deg,
+                #eeeeee 0%,
+                #fafafa 32%,
+                #ffffff 50%,
+                #fafafa 68%,
+                #eeeeee 100%
+              )
+            `,
+          }}
+        />
 
-            <p className="mt-3 max-w-sm text-sm leading-[1.75] text-muted">
-              Supporting researchers with clarity, consistency, and scientific
-              responsibility.
-            </p>
-          </div>
+        {/* Subtle Left Crystal */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute -bottom-20 -left-20 -z-10 size-[180px] opacity-[0.12] select-none lg:-bottom-28 lg:-left-28 lg:size-[280px]"
+        >
+          <Image
+            src="/assets-v/crystal.png"
+            alt=""
+            fill
+            sizes="280px"
+            className="object-contain mix-blend-multiply"
+          />
+        </div>
 
-          {/* Mission & Vision */}
-          {purpose.map(({ icon: Icon, title, description }, index) => (
+        {/* Subtle Right Crystal */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute -top-16 -right-16 -z-10 size-[160px] opacity-[0.14] select-none lg:-top-24 lg:-right-24 lg:size-[240px]"
+        >
+          <Image
+            src="/assets-v/crystal.png"
+            alt=""
+            fill
+            sizes="240px"
+            className="object-contain mix-blend-multiply"
+          />
+        </div>
+
+        {/* Content */}
+        <div className="relative grid grid-cols-1 px-6 py-7 sm:px-10 sm:py-10 md:grid-cols-2 lg:px-16 lg:py-12">
+          {purpose.map(({ title, icon: Icon, text }, index) => (
             <article
               key={title}
-              data-aos="fade-up"
-              data-aos-delay={index * 100}
-              className={`group relative isolate overflow-hidden rounded-xl border p-5 transition-all duration-300 hover:border-secondary sm:p-6 ${
+              className={`group relative min-w-0 ${
                 index === 0
-                  ? "border-secondary/30 bg-linear-to-br from-primary-dark via-primary to-primary-light"
-                  : "border-primary/15 bg-linear-to-br from-white to-secondary/10"
+                  ? "pb-7 md:pr-10 md:pb-0 lg:pr-16"
+                  : "pt-7 md:pt-0 md:pl-10 lg:pl-16"
               }`}
             >
-              {index === 0 && (
-                <div
+              {/* Responsive Divider */}
+              {index === 1 && (
+                <span
                   aria-hidden="true"
-                  className="pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(ellipse_at_bottom_right,var(--color-secondary)_0%,transparent_70%)] opacity-20"
+                  className="absolute inset-x-0 top-0 h-px bg-linear-to-r from-transparent via-black/20 to-transparent md:inset-x-auto md:inset-y-0 md:left-0 md:h-auto md:w-px md:bg-linear-to-b"
                 />
               )}
 
               {/* Icon & Heading */}
-              <div className="flex items-center gap-3">
-                <Icon
-                  size={28}
-                  strokeWidth={1.5}
-                  aria-hidden="true"
-                  className={`shrink-0 transition-transform duration-300 motion-safe:group-hover:scale-110 ${
-                    index === 0 ? "text-secondary-light" : "text-secondary-dark"
-                  }`}
-                />
+              <div className="flex items-center gap-3.5 sm:gap-4">
+                <span className="relative grid size-12 shrink-0 place-items-center rounded-full border border-white/20 bg-linear-to-br from-[#484848] via-[#222222] to-[#101010] text-white shadow-[0_4px_12px_rgba(0,0,0,0.12),inset_0_1px_1px_rgba(255,255,255,0.25)] sm:size-14">
+                  <Icon
+                    aria-hidden="true"
+                    strokeWidth={1.45}
+                    className="size-6 transition-transform duration-500 motion-safe:group-hover:scale-110 sm:size-7"
+                  />
+                </span>
 
-                <h3
-                  className={`font-heading text-lg font-bold tracking-tight sm:text-xl ${
-                    index === 0 ? "text-white" : "text-primary"
-                  }`}
-                >
+                <h2 className="font-heading text-[21px] leading-tight font-medium tracking-[-0.025em] text-primary uppercase sm:text-[24px] lg:text-[28px]">
                   {title}
-                </h3>
+                </h2>
               </div>
 
-              <p
-                className={`mt-3 text-sm leading-[1.75] ${
-                  index === 0 ? "text-white/80" : "text-muted"
-                }`}
-              >
-                {description}
+              {/* Description */}
+              <p className="mt-4 max-w-[440px] font-sans text-sm leading-[1.75] font-normal text-muted sm:text-base lg:mt-5 lg:text-[17px]">
+                {text}
               </p>
             </article>
           ))}
         </div>
-      </section>
+      </div>
+    </section>
+  );
+}
 
-      {/* Research Values */}
-      <section
-        aria-labelledby="research-values-heading"
-        className="px-4 pb-8 sm:px-6 lg:px-8 lg:pb-10"
-      >
-        <div className="mx-auto max-w-7xl">
-          {/* Compact Section Heading */}
-          <div data-aos="fade-up" className="mb-5 flex items-center gap-5">
-            <h2
-              id="research-values-heading"
-              className="shrink-0 font-heading text-xl font-bold tracking-tight text-primary sm:text-2xl"
+function ResearchValues() {
+  return (
+    <section
+      aria-labelledby="research-values-heading"
+      className="px-4 py-12 sm:px-6 lg:px-8 lg:py-20"
+      style={{ background: silver }}
+    >
+      <div className="mx-auto max-w-[1216px]">
+        <header className="mb-8 text-center lg:mb-12">
+          <h2 id="research-values-heading" className="section-heading">
+            What Defines Us
+          </h2>
+        </header>
+        <div className="grid gap-4 md:grid-cols-3 lg:gap-6">
+          {values.map(({ icon: Icon, title, text }) => (
+            <article
+              key={title}
+              className="group relative mt-6 rounded-[24px] border border-black/[0.08] bg-white px-5 pt-12 pb-7 text-center shadow-[0_8px_28px_#00000006] transition-shadow duration-300 hover:shadow-[0_12px_32px_#0000000d] lg:px-7 lg:pb-9"
             >
-              What Defines Us
-            </h2>
-
-            <span
-              aria-hidden="true"
-              className="h-px flex-1 bg-linear-to-r from-secondary/50 to-transparent"
-            />
-          </div>
-
-          {/* Compact Horizontal Cards */}
-          <div className="grid gap-3 md:grid-cols-3 lg:gap-4">
-            {values.map(({ icon: Icon, title, description }, index) => (
-              <article
-                key={title}
-                data-aos="fade-up"
-                data-aos-delay={index * 80}
-                className="group relative flex min-w-0 items-start gap-4 overflow-hidden rounded-xl border border-primary/15 bg-white p-4 transition-all duration-300 hover:border-secondary hover:shadow-[0_5px_20px_rgba(221,165,32,0.10)] sm:p-5"
-              >
-                {/* Hover Accent */}
-                <span
-                  aria-hidden="true"
-                  className="absolute inset-y-0 left-0 w-[3px] origin-center scale-y-0 bg-linear-to-b from-secondary-light via-secondary to-secondary-dark transition-transform duration-300 group-hover:scale-y-100"
-                />
-
-                {/* Icon */}
-                <span className="flex size-11 shrink-0 items-center justify-center rounded-lg bg-linear-to-br from-primary-dark to-primary-light text-secondary-light transition-transform duration-300 motion-safe:group-hover:-translate-y-0.5">
-                  <Icon size={23} strokeWidth={1.5} />
+              <div className="absolute top-0 left-1/2 grid size-16 -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full bg-[#f6f6f6] p-1.5">
+                <span className="grid size-full place-items-center rounded-full bg-linear-to-br from-[#474747] via-primary to-black text-white shadow-[inset_0_1px_1px_#ffffff50,0_3px_8px_#0002] transition-transform duration-300 motion-safe:group-hover:-translate-y-1">
+                  <Icon size={23} strokeWidth={1.5} aria-hidden="true" />
                 </span>
-
-                {/* Card Content */}
-                <div className="min-w-0">
-                  <h3 className="font-heading text-base font-bold leading-tight tracking-tight text-primary">
-                    {title}
-                  </h3>
-
-                  <p className="mt-1.5 text-sm leading-relaxed text-muted">
-                    {description}
-                  </p>
-                </div>
-              </article>
-            ))}
-          </div>
+              </div>
+              <h3 className="font-heading text-lg font-semibold tracking-tight normal-case! lg:text-xl">
+                {title}
+              </h3>
+              <p className="mx-auto mt-2.5 max-w-[36ch] text-sm leading-[1.75] text-muted lg:text-[15px]">
+                {text}
+              </p>
+            </article>
+          ))}
         </div>
-      </section>
+      </div>
+    </section>
+  );
+}
 
-      {/* Behind the Brand */}
-      <section
-        aria-labelledby="brand-heading"
-        className="px-4 pb-8 sm:px-6 lg:px-8 lg:pb-10"
-      >
+const reportSteps = [
+  {
+    icon: ScanLine,
+    title: "Read the label",
+    detail: "Find the compound name and strength on your vial.",
+  },
+  {
+    icon: Hash,
+    title: "Match the batch",
+    detail:
+      "Compare the batch number on the vial with the number on the report.",
+  },
+  {
+    icon: FileCheck2,
+    title: "Review the results",
+    detail: "Check the test date and the results listed for that batch.",
+  },
+];
+
+function BatchGuide() {
+  return (
+    <section
+      aria-labelledby="standards-heading"
+      className="mx-auto max-w-7xl px-4 pt-4 pb-14 sm:px-6 lg:px-8"
+    >
+      <div className="relative isolate grid overflow-hidden rounded-[28px] bg-[#171719] text-white lg:grid-cols-[1.15fr_1fr] lg:items-center">
         <div
-          data-aos="fade-up"
-          className="mx-auto grid max-w-7xl items-center gap-5 rounded-2xl border border-primary/15 bg-linear-to-br from-white via-accent-light/40 to-secondary/10 p-5 sm:p-7 lg:grid-cols-[220px_minmax(0,1fr)_auto] lg:gap-8"
-        >
-          {/* Brand Logo */}
-          <div className="flex min-h-36 items-center justify-center rounded-xl border border-secondary/25 bg-white px-6 py-5 shadow-sm">
-            <Image
-              src="/assets-e/elightened.png"
-              alt="Elightened Amino Research"
-              width={200}
-              height={100}
-              className="h-auto w-[150px] object-contain sm:w-[170px]"
-            />
-          </div>
-
-          {/* Brand Content */}
-          <div className="min-w-0">
-            <h2
-              id="brand-heading"
-              className="font-heading text-2xl font-bold tracking-[-0.035em] text-primary sm:text-[28px]"
-            >
-              More Than a Name.
-            </h2>
-
-            <p className="mt-3 max-w-xl text-sm leading-[1.8] text-muted sm:text-base">
-              Elightened represents a belief in knowledge, curiosity, and
-              responsible scientific exploration. Our focus is on supporting
-              research through accessible compounds and clear information.
-            </p>
-
-            <div className="mt-4 flex items-center gap-2 text-sm font-semibold text-primary">
-              <ShieldCheck
-                size={19}
-                strokeWidth={1.7}
-                className="shrink-0 text-secondary-dark"
-              />
-              Exclusively for laboratory research.
-            </div>
-          </div>
-
-          {/* Contact Link */}
-          <Link
-            href="/contact"
-            className="group inline-flex items-center gap-2 self-start text-sm font-bold text-primary transition-colors duration-300 hover:text-secondary-dark lg:self-center"
-          >
-            Connect With Us
-            <ArrowUpRight
-              size={18}
-              strokeWidth={1.7}
-              className="transition-transform duration-300 motion-safe:group-hover:translate-x-0.5 motion-safe:group-hover:-translate-y-0.5"
-            />
+          aria-hidden="true"
+          className="absolute inset-0 -z-20 bg-[radial-gradient(ellipse_at_0%_100%,#424246,transparent_65%)]"
+        />
+        <Crystal
+          className="-bottom-20 -left-16 -z-10 w-[235px] opacity-20 mix-blend-screen lg:-bottom-44 lg:-left-24 lg:w-[415px]"
+          sizes="(min-width:1024px) 415px, 235px"
+        />
+        <Crystal
+          className="-top-8 right-0 -z-10 w-24 opacity-30 mix-blend-screen lg:left-[40%] lg:w-36"
+          sizes="144px"
+        />
+        <header className="px-6 pt-9 text-center sm:px-10 lg:p-12 lg:text-left xl:p-16">
+          <h2 id="standards-heading" className="section-heading text-white!">
+            From Vial
+            <br />
+            to Report
+          </h2>
+          <p className="mx-auto mt-4 max-w-sm text-sm leading-relaxed text-white/80! sm:text-base lg:mx-0">
+            Your batch number connects your vial to its Certificate of Analysis.
+          </p>
+          <Link href="/coa" className="btn-primary mt-6 ring-1 ring-white/40">
+            <FileCheck2 size={18} strokeWidth={1.6} aria-hidden="true" />
+            View Lab Reports
+            <ArrowUpRight size={17} strokeWidth={1.6} aria-hidden="true" />
           </Link>
-        </div>
-      </section>
-
-      {/* Laboratory Documentation Banner */}
-      <section
-        aria-labelledby="standards-heading"
-        className="px-4 pb-12 sm:px-6 lg:px-8 lg:pb-14"
-      >
-        <div
-          data-aos="fade-up"
-          className="relative isolate mx-auto flex max-w-7xl flex-col justify-between gap-6 overflow-hidden rounded-2xl border border-secondary/30 bg-linear-to-br from-primary-dark via-primary to-primary-light px-6 py-7 sm:px-8 lg:flex-row lg:items-center lg:px-10 lg:py-8"
+        </header>
+        <ol className="mx-6 my-7 divide-y divide-white/15 sm:mx-10 lg:my-10 lg:mr-12 lg:ml-0 xl:mr-16">
+          {reportSteps.map(({ icon: Icon, title, detail }) => (
+            <li key={title} className="flex items-start gap-4 py-5">
+              <span className="grid size-10 shrink-0 place-items-center rounded-full border border-white/20 bg-white/[0.06] sm:size-11">
+                <Icon size={20} strokeWidth={1.5} aria-hidden="true" />
+              </span>
+              <div>
+                <h3 className="font-heading text-base font-semibold tracking-tight text-white! normal-case!">
+                  {title}
+                </h3>
+                <p className="mt-1 text-sm leading-relaxed text-white/75!">
+                  {detail}
+                </p>
+              </div>
+            </li>
+          ))}
+        </ol>
+      </div>
+      <div className="mt-7 flex flex-wrap items-center justify-center gap-x-3 gap-y-1 text-center text-sm sm:text-base">
+        <p className="text-muted">Can’t find your batch report?</p>
+        <Link
+          href="/contact"
+          className="inline-flex min-h-11 items-center gap-1.5 font-heading text-sm font-semibold underline-offset-4 hover:underline"
         >
-          {/* Gold Ambient Gradient */}
-          <div
-            aria-hidden="true"
-            className="pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(ellipse_at_90%_100%,var(--color-secondary)_0%,transparent_55%)] opacity-25"
-          />
+          Contact our team{" "}
+          <ArrowUpRight size={16} strokeWidth={1.6} aria-hidden="true" />
+        </Link>
+      </div>
+    </section>
+  );
+}
 
-          {/* Content */}
-          <div className="max-w-xl">
-            <h2
-              id="standards-heading"
-              className="font-heading text-2xl font-bold tracking-[-0.03em] text-white sm:text-3xl"
-            >
-              Research with{" "}
-              <span className="text-secondary-light">Confidence.</span>
-            </h2>
-
-            <p className="mt-2 text-sm leading-relaxed text-white/75 sm:text-base">
-              Explore available product documentation and laboratory reports.
-            </p>
-          </div>
-
-          {/* CTA */}
-          <Link
-            href="/coa"
-            className="btn-primary group self-start ring-1 ring-secondary/60 lg:self-auto"
-          >
-            Explore Lab Reports
-            <ArrowUpRight
-              size={17}
-              strokeWidth={1.7}
-              className="transition-transform duration-300 motion-safe:group-hover:translate-x-0.5 motion-safe:group-hover:-translate-y-0.5"
-            />
-          </Link>
-        </div>
-      </section>
+export default function AboutPage() {
+  return (
+    <main className="min-h-screen bg-white font-sans text-primary">
+      <AboutBanner />
+      <OurPurpose />
+      <ResearchValues />
+      <BatchGuide />
     </main>
   );
 }
