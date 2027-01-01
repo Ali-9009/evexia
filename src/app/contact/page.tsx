@@ -245,8 +245,8 @@ export default function ContactPage() {
     const data = new FormData(event.currentTarget);
     const subject = `[EVEXIA] ${topic.subject}`;
     const body = [
-      `Name: ${data.get("name")}`,
-      `Email: ${data.get("email")}`,
+      `Name: ${String(data.get("name") ?? "")}`,
+      `Email: ${String(data.get("email") ?? "")}`,
       `Subject: ${topic.subject}`,
       "",
       "Message:",
