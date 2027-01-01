@@ -500,35 +500,255 @@ const styles = `
 .ev-route ol{--node:36px}
 .ev-time{margin-top:8px}
 }
-@media(max-width:800px){
-.ev-stage{padding:14px 5vw}
-.ev-layout{max-width:540px;grid-template-columns:100%;grid-template-rows:auto auto auto;gap:clamp(8px,1.5svh,18px)}
-.ev-copy{text-align:center}
-.ev-time{margin-top:8px}
-.ev-time strong{justify-content:center;font-size:28px}
-.ev-meter{margin:6px auto 0;width:180px}
-.ev-scene{grid-area:2/1}
-.ev-art{width:min(84%,26svh)}
-.ev-benefits{margin:0;padding-block:10px}
-.ev-perk{align-items:center;justify-content:center;gap:6px}
-.ev-perk p{display:none}
-.ev-perk h3{font-size:12px}
-.ev-perk svg{width:17px}
-.ev-route ol{--node:34px}
-.ev-route li{font-size:clamp(10px,2.7vw,12px);gap:5px}
-.ev-cta{margin-top:16px}
-}
-@media(max-width:800px) and (max-height:760px){.ev-art{width:22svh}}
-@media(max-width:800px) and (max-height:850px),(min-width:801px) and (max-height:540px){
-.ev-benefits{display:none}
-.ev-route{grid-row:3}
-.ev-cta{margin-top:12px}
-}
-@media(prefers-reduced-motion:reduce),(max-height:450px),(max-width:800px) and (max-height:565px){
-.ev-story{height:auto}
-.ev-stage{position:relative;min-height:0;height:auto;padding-block:36px}
-.ev-art{width:min(85%,340px)}
+/* ==========================================
+   MOBILE & TABLET
+========================================== */
 
+@media (max-width: 800px) {
+  .ev-stage {
+    position: sticky;
+    top: 0;
+    width: 100%;
+    height: 100svh;
+    min-height: 100svh;
+    padding: 85px 5vw calc(24px + env(safe-area-inset-bottom));
+    display: grid;
+    grid-template-rows: minmax(0, 1fr);
+    align-items: stretch;
+    align-content: stretch;
+    overflow: clip;
+  }
+
+  .ev-layout {
+    width: 100%;
+    max-width: 540px;
+    height: 100%;
+    min-height: 0;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto minmax(0, 1fr) auto auto;
+    align-items: center;
+    align-content: stretch;
+    gap: clamp(12px, 1.8svh, 20px);
+  }
+
+  /* Heading */
+
+  .ev-copy {
+    grid-row: 1;
+    align-self: start;
+    width: 100%;
+    text-align: center;
+  }
+
+  .ev-copy p {
+    margin-inline: auto;
+  }
+
+  /* Countdown */
+
+  .ev-time {
+    margin-top: 12px;
+    font-size: 12px;
+  }
+
+  .ev-time strong {
+    justify-content: center;
+    gap: 0.4em;
+    font-size: clamp(28px, 7.5vw, 36px);
+    line-height: 1.1;
+  }
+
+  .ev-time small {
+    font-size: 0.45em;
+  }
+
+  .ev-meter {
+    width: min(200px, 65%);
+    margin: 8px auto 0;
+  }
+
+  /* Product Animation Area */
+
+  .ev-scene {
+    grid-area: 2 / 1;
+    position: relative;
+    display: grid;
+    place-items: center;
+    width: 100%;
+    height: 100%;
+    min-width: 0;
+    min-height: 0;
+    container-type: size;
+  }
+
+  .ev-art {
+    width: min(88%, 60cqh, 310px);
+    height: auto;
+    max-height: 100%;
+    aspect-ratio: 400 / 660;
+  }
+
+  /* Shipping Benefits */
+
+  .ev-benefits {
+    grid-row: 3;
+    width: 100%;
+    margin: 0;
+    padding-block: 13px;
+  }
+
+  .ev-perk {
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    padding-right: 8px;
+  }
+
+  .ev-perk + .ev-perk {
+    padding-left: 8px;
+  }
+
+  .ev-perk p {
+    display: none;
+  }
+
+  .ev-perk h3 {
+    font-size: clamp(10px, 2.8vw, 13px);
+    line-height: 1.3;
+    font-weight: 600;
+  }
+
+  .ev-perk svg {
+    width: 18px;
+    height: 18px;
+    flex-shrink: 0;
+  }
+
+  /* Delivery Timeline */
+
+  .ev-route {
+    grid-row: 4;
+    width: 100%;
+    align-self: end;
+  }
+
+  .ev-route ol {
+    --node: 38px;
+  }
+
+  .ev-route li {
+    font-size: clamp(10px, 2.8vw, 12px);
+    gap: 7px;
+  }
+
+  .ev-stop svg {
+    width: 48%;
+    height: 48%;
+  }
+
+  /* Track Order Button */
+
+  .ev-cta {
+    margin-top: 22px;
+    justify-content: center;
+  }
+}
+
+/* ==========================================
+   SMALL MOBILE SCREENS
+========================================== */
+
+@media (max-width: 800px) and (max-height: 760px) {
+  .ev-stage {
+    padding-top: 74px;
+    padding-bottom: calc(18px + env(safe-area-inset-bottom));
+  }
+
+  .ev-layout {
+    gap: 10px;
+    grid-template-rows: auto minmax(0, 1fr) auto;
+  }
+
+  .ev-benefits {
+    display: none;
+  }
+
+  .ev-route {
+    grid-row: 3;
+  }
+
+  .ev-route ol {
+    --node: 34px;
+  }
+
+  .ev-time {
+    margin-top: 8px;
+  }
+
+  .ev-time strong {
+    font-size: 26px;
+  }
+
+  .ev-cta {
+    margin-top: 16px;
+  }
+}
+
+/* ==========================================
+   SMALL DESKTOP HEIGHT
+========================================== */
+
+@media (min-width: 801px) and (max-height: 540px) {
+  .ev-benefits {
+    display: none;
+  }
+
+  .ev-route {
+    grid-row: 3;
+  }
+
+  .ev-cta {
+    margin-top: 12px;
+  }
+}
+
+/* ==========================================
+   REDUCED MOTION & LANDSCAPE
+========================================== */
+
+@media (prefers-reduced-motion: reduce),
+       (max-height: 450px),
+       (max-width: 800px) and (max-height: 565px) {
+  .ev-story {
+    height: auto;
+  }
+
+  .ev-stage {
+    position: relative;
+    top: auto;
+    height: auto;
+    min-height: 0;
+    padding-block: 40px;
+    grid-template-rows: auto;
+  }
+
+  .ev-layout {
+    height: auto;
+    grid-template-rows: auto;
+    gap: 24px;
+  }
+
+  .ev-scene {
+    container-type: normal;
+    height: auto;
+  }
+
+  .ev-art {
+    width: min(85%, 340px);
+    max-height: none;
+  }
 }
 `;
 

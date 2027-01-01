@@ -2,7 +2,6 @@
 
 import { useId, useState } from "react";
 import Link from "next/link";
-import { ArrowUpRight } from "lucide-react";
 import Image from "next/image";
 
 /* ==========================================
@@ -95,7 +94,7 @@ function FAQItem({
 
   return (
     <article
-      className={`group relative overflow-hidden rounded-[18px] border transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] sm:rounded-[22px] ${
+      className={`group relative overflow-hidden rounded-[18px] border transition-colors duration-150 motion-reduce:transition-none sm:rounded-[22px] ${
         isOpen
           ? "border-black/10 bg-[#f5f5f5]"
           : "border-black/[0.08] bg-white hover:border-secondary hover:bg-[#fafafa]"
@@ -122,7 +121,7 @@ function FAQItem({
           {/* Animated Plus / Minus */}
           <span
             aria-hidden="true"
-            className={`relative flex size-9 shrink-0 items-center justify-center rounded-full border transition-all duration-500 ease-out sm:size-11 ${
+            className={`relative flex size-9 shrink-0 items-center justify-center rounded-full border transition-colors duration-150 motion-reduce:transition-none sm:size-11 ${
               isOpen
                 ? "border-primary bg-primary text-white"
                 : "border-black/[0.08] bg-[#f5f5f5] text-primary group-hover:border-primary group-hover:bg-primary group-hover:text-white"
@@ -133,7 +132,7 @@ function FAQItem({
 
             {/* Vertical Line */}
             <span
-              className={`absolute h-[1.5px] w-3.5 rounded-full bg-current transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none sm:w-4 ${
+              className={`absolute h-[1.5px] w-3.5 rounded-full bg-current transition-transform duration-200 ease-out motion-reduce:transition-none sm:w-4 ${
                 isOpen ? "rotate-0" : "rotate-90"
               }`}
             />
@@ -151,7 +150,7 @@ function FAQItem({
         aria-labelledby={buttonId}
         aria-hidden={!isOpen}
         inert={!isOpen}
-        className={`grid transition-[grid-template-rows,opacity] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none ${
+        className={`grid transition-[grid-template-rows,opacity] duration-[240ms] ease-[cubic-bezier(0.25,0.8,0.25,1)] motion-reduce:transition-none ${
           isOpen ? "grid-rows-[1fr] opacity-100" : "grid-rows-[0fr] opacity-0"
         }`}
       >
@@ -175,9 +174,26 @@ function FAQItem({
    FAQ SECTION
 ========================================== */
 
-export default function FAQ() {
-  const [openIndex, setOpenIndex] = useState<number | null>(0);
+function Accordion() {
+  const [openIndex, setOpenIndex] = useState<number | null>(null);
 
+  return (
+    <div className="space-y-3 sm:space-y-3.5">
+      {faqs.map((faq, index) => (
+        <FAQItem
+          key={faq.question}
+          faq={faq}
+          isOpen={openIndex === index}
+          onToggle={() =>
+            setOpenIndex((current) => (current === index ? null : index))
+          }
+        />
+      ))}
+    </div>
+  );
+}
+
+export default function FAQ() {
   return (
     <section
       id="faqs"
@@ -274,23 +290,7 @@ export default function FAQ() {
           FAQ ACCORDION
       ========================================== */}
 
-        <div className="space-y-3 sm:space-y-3.5">
-          {faqs.map((faq, index) => (
-            <div
-              key={faq.question}
-              data-aos="fade-up"
-              data-aos-delay={index * 50}
-            >
-              <FAQItem
-                faq={faq}
-                isOpen={openIndex === index}
-                onToggle={() =>
-                  setOpenIndex((current) => (current === index ? null : index))
-                }
-              />
-            </div>
-          ))}
-        </div>
+        <Accordion />
       </div>
 
       {/* ==========================================
@@ -298,7 +298,7 @@ export default function FAQ() {
     ========================================== */}
 
       <style jsx>{`
-        @media (prefers-reduced-motion: no-preference) {
+        @media (min-width: 768px) and (prefers-reduced-motion: no-preference) {
           .faq-crystal-float {
             animation: faq-crystal-float 9s ease-in-out infinite;
           }
